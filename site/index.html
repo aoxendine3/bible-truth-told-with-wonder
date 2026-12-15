@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible Truth Told With Wonder — Sovereign Biblical Research Fellowship</title>
+  <meta name="description" content="Grounded Scripture, archaeology, manuscripts, and apologetics — backed by 11 specialist agents, 5 deterministic guards, 85 open scholarly sources, and offline desktop + mobile apps." />
+  <link rel="icon" href="../public/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a13;
+      --panel: rgba(16, 22, 38, 0.78);
+      --gold: #d4af37;
+      --gold-soft: #f6dc8c;
+      --ink: #eef2f7;
+      --muted: #98a4bc;
+      --border: rgba(212, 175, 55, 0.24);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(72, 114, 196, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.09), transparent 50%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .stars {
+      position: fixed; inset: 0; pointer-events: none; opacity: 0.45;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 22%, #f6dc8c, transparent),
+        radial-gradient(1px 1px at 32% 68%, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 67% 19%, #f6dc8c, transparent),
+        radial-gradient(1px 1px at 84% 48%, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 48% 36%, #ffe9a8, transparent),
+        radial-gradient(1px 1px at 76% 79%, #f6dc8c, transparent);
+    }
+    .wrap { position: relative; max-width: 1180px; margin: 0 auto; padding: 28px 20px 80px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 20px; border-radius: 18px;
+      background: rgba(11, 15, 26, 0.72); border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 8px 24px rgba(212,175,55,0.28); }
+    .brand h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.45rem; margin: 0; letter-spacing: 0.01em; }
+    .brand span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px;
+      font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .btn-gold { background: linear-gradient(135deg, #f6dc8c, #d4af37); color: #140f05; box-shadow: 0 10px 28px rgba(212,175,55,0.25); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(212,175,55,0.38); }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: var(--ink); border: 1px solid var(--border); }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--gold-soft); }
+    .btn-yt { background: rgba(220, 38, 38, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-yt:hover { transform: translateY(-2px); background: rgba(220, 38, 38, 0.28); }
+
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
+      padding: 64px 0 42px; perspective: 1200px;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 36px; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--gold-soft); background: rgba(212, 175, 55, 0.12); border: 1px solid var(--border);
+    }
+    .hero h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.4rem, 5vw, 3.9rem);
+      line-height: 1.06; margin: 18px 0 16px;
+    }
+    .hero p { font-size: 1.04rem; line-height: 1.65; color: var(--muted); max-width: 60ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+    .codex-card {
+      position: relative; border-radius: 24px; padding: 28px;
+      background: linear-gradient(160deg, rgba(24, 33, 56, 0.9), rgba(10, 14, 25, 0.95));
+      border: 1px solid var(--border);
+      box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.7), 0 0 48px -12px rgba(212, 175, 55, 0.22);
+      transform: rotateY(-6deg) rotateX(4deg);
+      transition: transform .35s cubic-bezier(.22,1,.36,1);
+    }
+    .codex-card:hover { transform: rotateY(0deg) rotateX(0deg) translateY(-4px); }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
+    .stat { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+    .stat b { display: block; font-size: 1.45rem; color: var(--gold-soft); font-family: 'Cormorant Garamond', Georgia, serif; }
+    .stat small { color: var(--muted); font-size: 0.78rem; }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; margin: 48px 0 8px;
+    }
+    .section-sub { color: var(--muted); margin: 0 0 22px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; perspective: 1100px; }
+    .card {
+      padding: 22px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-4px) rotateX(2deg); border-color: var(--gold-soft); box-shadow: 0 20px 36px -18px rgba(212,175,55,0.28); }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--gold-soft); }
+    .card p { margin: 0 0 14px; font-size: 0.9rem; line-height: 1.55; color: var(--muted); }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: 0.84rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">
+        <img src="icon.svg" alt="Bible Truth Told With Wonder emblem" />
+        <div>
+          <h1>Bible Truth Told With Wonder</h1>
+          <span>Sovereign Biblical Research Fellowship • XORAS Systems</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a class="btn btn-yt" href="https://www.youtube.com/@BibleTruthToldWithWonder" target="_blank" rel="noopener">YouTube Channel</a>
+        <a class="btn btn-ghost" href="#downloads">Download Apps</a>
+        <a class="btn btn-gold" href="https://github.com/aoxendine3/bible-truth-told-with-wonder" target="_blank" rel="noopener">GitHub Repo</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <div>
+        <span class="pill">Genesis–Revelation • 85-Source Open Corpus • Zero AI Theater</span>
+        <h2>Scripture, Archaeology &amp; Apologia — Verified by an 11-Agent Fellowship</h2>
+        <p>
+          Explore Dead Sea Scrolls, Levantine epigraphy, Greek &amp; Hebrew manuscripts, and patristic history.
+          Every answer is checked by five deterministic guards, reviewed by an independent Witness under the
+          Contradiction Stop Rule, and sealed in an append-only Notary ledger.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#downloads">Install Desktop &amp; Mobile</a>
+          <a class="btn btn-yt" href="https://www.youtube.com/@BibleTruthToldWithWonder" target="_blank" rel="noopener">Watch @BibleTruthToldWithWonder</a>
+          <a class="btn btn-ghost" href="#architecture">See the 5 Truth Guards</a>
+        </div>
+      </div>
+
+      <div class="codex-card">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <img src="icon.svg" alt="Sacred Codex Emblem" style="width:64px;height:64px;border-radius:16px;" />
+          <div>
+            <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);">Offline-First Sovereign Edition</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;">v1.0.0 — Plug &amp; Play</div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><b>11 Specialists</b><small>Hebrew, Greek, Archaeology, Patristics &amp; Apologetics</small></div>
+          <div class="stat"><b>85 Sources</b><small>Curated open scholarly libraries &amp; manuscripts</small></div>
+          <div class="stat"><b>5 Guards + Witness</b><small>66-book canon, citations, status &amp; Notary chain</small></div>
+          <div class="stat"><b>Local Quantized AI</b><small>Qwen 3 4B, Phi-4 Mini, Llama 3.2 1B + Offline Mode</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <h2 class="section-title">Install Anywhere — Mac, Windows, Android &amp; iOS</h2>
+      <p class="section-sub">Self-contained desktop installers bundle the runtime directly — drag to Applications on macOS or run the per-user Setup EXE on Windows.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>macOS (Apple Silicon DMG)</h3>
+          <p>Drag-and-drop into Applications. Native Dock icon, App Menu (⌘O / ⌘Q), and bundled Node runtime — zero host prerequisites.</p>
+          <a class="btn btn-gold" href="https://github.com/aoxendine3/bible-truth-told-with-wonder/actions">Get macOS DMG</a>
+        </div>
+        <div class="card">
+          <h3>Windows (Setup EXE)</h3>
+          <p>Per-user Inno Setup installer (no admin required) with bundled portable Node.exe, local Fellowship server, and SQLite Notary ledger.</p>
+          <a class="btn btn-gold" href="https://github.com/aoxendine3/bible-truth-told-with-wonder/actions">Get Windows EXE</a>
+        </div>
+        <div class="card">
+          <h3>Android (APK &amp; PWA)</h3>
+          <p>Capacitor Android build + installable offline PWA with Service Worker caching and full mobile touch ergonomics.</p>
+          <a class="btn btn-ghost" href="https://github.com/aoxendine3/bible-truth-told-with-wonder/actions">Get Android APK</a>
+        </div>
+        <div class="card">
+          <h3>iPhone &amp; iPad (Zero-Account PWA)</h3>
+          <p>Open in Safari and tap <em>Share → Add to Home Screen</em> for full standalone app mode with custom icon and offline support.</p>
+          <a class="btn btn-ghost" href="https://biblical-research-and-apologia.web.app" target="_blank" rel="noopener">Launch Mobile Web App</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2 class="section-title">Why Scholars &amp; Serious Students Trust the Fellowship</h2>
+      <p class="section-sub">Built on XORAS Systems zero-theater engineering — evidence leads, disagreements are preserved fairly, and nothing is fabricated.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Contradiction Stop Rule</h3>
+          <p>Never silently picks a winner on contested topics (Shroud of Turin, Mount Ebal, Exodus chronology). Preserves supporting evidence for both sides with [Consensus], [Debated], and [Minority] labels.</p>
+        </div>
+        <div class="card">
+          <h3>Independent Witness &amp; Notary</h3>
+          <p>An independent Witness audits answers against your unaltered original question and raw library evidence. Every approved turn is hash-chained into an append-only SQLite Notary ledger.</p>
+        </div>
+        <div class="card">
+          <h3>Scholarly Settings &amp; Accessibility</h3>
+          <p>Choose Bible translation (WEB, KJV, NET, ESV, SBLGNT/OSHB), hermeneutical lens, SBL/Chicago/BibTeX citation export, dyslexia-friendly typography, and smart biblical read-aloud TTS.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 XORAS Systems — Bible Truth Told With Wonder</span>
+      <span>Built standalone under <code>aoxendine3/bible-truth-told-with-wonder</code></span>
+    </footer>
+  </div>
+</body>
+</html>
