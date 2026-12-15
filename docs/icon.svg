@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#26324f"/><stop offset="0.6" stop-color="#121829"/><stop offset="1" stop-color="#0a0e19"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dc8c"/><stop offset="0.55" stop-color="#d4af37"/><stop offset="1" stop-color="#9c7a1f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <g fill="#f6dc8c" opacity="0.55">
+    <circle cx="96" cy="110" r="3"/><circle cx="410" cy="92" r="2.5"/><circle cx="430" cy="190" r="2"/>
+    <circle cx="80" cy="220" r="2"/><circle cx="150" cy="70" r="2"/><circle cx="360" cy="140" r="2"/>
+  </g>
+  <circle cx="256" cy="215" r="150" fill="url(#glow)"/>
+  <g stroke="url(#gold)" stroke-width="6" stroke-linecap="round" opacity="0.8">
+    <line x1="256" y1="230" x2="256" y2="92"/><line x1="256" y1="230" x2="176" y2="112"/><line x1="256" y1="230" x2="336" y2="112"/>
+    <line x1="256" y1="230" x2="122" y2="160"/><line x1="256" y1="230" x2="390" y2="160"/>
+  </g>
+  <path d="M256 70 l12 30 32 2 -25 20 9 31 -28 -18 -28 18 9 -31 -25 -20 32 -2z" fill="url(#gold)"/>
+  <path d="M256 268 C 214 238 150 230 96 240 L 96 392 C 150 382 214 390 256 420 Z" fill="#f8f1df"/>
+  <path d="M256 268 C 298 238 362 230 416 240 L 416 392 C 362 382 298 390 256 420 Z" fill="#efe4c8"/>
+  <path d="M256 268 C 214 238 150 230 96 240 L 96 392 C 150 382 214 390 256 420 C 298 390 362 382 416 392 L 416 240 C 362 230 298 238 256 268" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linejoin="round"/>
+  <line x1="256" y1="268" x2="256" y2="420" stroke="url(#gold)" stroke-width="8"/>
+  <g stroke="#b9a37a" stroke-width="5" stroke-linecap="round" opacity="0.7">
+    <line x1="128" y1="282" x2="226" y2="292"/><line x1="128" y1="312" x2="226" y2="322"/><line x1="128" y1="342" x2="210" y2="350"/>
+    <line x1="286" y1="292" x2="384" y2="282"/><line x1="286" y1="322" x2="384" y2="312"/><line x1="302" y1="350" x2="384" y2="342"/>
+  </g>
+</svg>

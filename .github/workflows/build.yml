@@ -1,4 +1,4 @@
-name: Build & Release Installers (macOS DMG, Windows EXE, Android APK)
+name: Build, Release & Deploy Pages (macOS DMG, Windows EXE, Android APK)
 
 on:
   push:
@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 jobs:
   scan-and-test:
@@ -34,7 +36,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install & Test Fellowship Backend (25+ Guard & Controller Tests)
+      - name: Install & Test Fellowship Backend (25 Guard & Controller Tests)
         run: |
           npm --prefix functions ci
           npm --prefix functions test
@@ -45,7 +47,7 @@ jobs:
           npm run build
 
   build-macos:
-    name: Build macOS DMG (Drag to Applications)
+    name: Build Self-Contained macOS DMG (Drag to Applications)
     needs: scan-and-test
     runs-on: macos-latest
     steps:
@@ -53,7 +55,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
-      - name: Build Frontend, Backend & macOS DMG
+      - name: Build Frontend, Backend & Self-Contained macOS DMG
         run: |
           npm --prefix functions ci && npm --prefix functions run build
           npm ci
@@ -61,10 +63,12 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: BibleTruthToldWithWonder-macOS-DMG
-          path: dist-desktop/*.dmg
+          path: |
+            dist-desktop/*.dmg
+            dist-desktop/*.dmg.sha256
 
   build-windows:
-    name: Build Windows Installer (Setup EXE)
+    name: Build Self-Contained Windows Setup EXE (Bundled node.exe)
     needs: scan-and-test
     runs-on: windows-latest
     steps:
@@ -72,19 +76,26 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
-      - name: Build Frontend, Backend & Windows Inno Setup Installer
+      - name: Build Frontend, Backend & Self-Contained Windows Inno Setup Installer
         shell: pwsh
         run: |
           npm --prefix functions ci
           npm --prefix functions run build
           npm ci
           npm run build
+          New-Item -ItemType Directory -Force -Path dist-win-bin | Out-Null
+          Copy-Item (Get-Command node).Source dist-win-bin/node.exe -Force
           $env:BTWW_VERSION = (node -p "require('./package.json').version")
           iscc packaging/windows/BibleTruthToldWithWonder.iss
+          $exe = Get-Item "dist-desktop/BibleTruthToldWithWonder-Setup-$($env:BTWW_VERSION).exe"
+          $hash = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash.ToLower()
+          "$hash  $($exe.Name)" | Out-File -Encoding ascii "$($exe.FullName).sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: BibleTruthToldWithWonder-Windows-Setup
-          path: dist-desktop/*.exe
+          path: |
+            dist-desktop/*.exe
+            dist-desktop/*.exe.sha256
 
   build-android:
     name: Build Android APK (Capacitor)
@@ -99,7 +110,7 @@ jobs:
         run: |
           npm ci
           npm run build
-          npx cap sync android
+          npx cap copy android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
