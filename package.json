@@ -10,8 +10,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "npm --prefix functions test",
-    "desktop:mac": "bash packaging/macos/build_mac.sh",
-    "mobile:sync": "npm run build && npx cap sync"
+    "desktop:mac": "node scripts/sync_version.mjs && bash packaging/macos/build_mac.sh",
+    "mobile:sync": "node scripts/sync_version.mjs && npm run build && npx cap copy",
+    "version:sync": "node scripts/sync_version.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",

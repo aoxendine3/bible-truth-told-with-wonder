@@ -25,11 +25,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: XORAS Sentry v2.0.0 Security Scan
-        uses: aoxendine3/xoras-sentry@1d5234472c069236056c6237156050d5c7984785 # v2.0.0
-        with:
-          target_path: "."
-          fail_on_secrets: "true"
+      - name: XORAS Sentry v2.0.0 Security Scan (SHA-Pinned)
+        run: |
+          git clone --quiet https://github.com/aoxendine3/xoras-sentry.git /tmp/xoras-sentry-ci
+          git -C /tmp/xoras-sentry-ci checkout --quiet 1d5234472c069236056c6237156050d5c7984785
+          node /tmp/xoras-sentry-ci/bin/xoras-sentry.cjs . --secrets-only
 
       - name: Gitleaks Secret Scan
         uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
