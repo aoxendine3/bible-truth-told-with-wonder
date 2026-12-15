@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { askFellowship } from './fellowshipClient';
 import { LibraryView } from './Library';
 import { TopicalRibbon } from './TopicalRibbon';
+import { FloatingFellowshipBar } from './FloatingFellowshipBar';
 import { usePrefs, useSpeaker, ListenButton, MicButton, SettingsButton, SettingsPanel } from './Preferences';
 import {
   BookOpen,
@@ -569,8 +570,8 @@ ${modeDirectives[chatMode] || modeDirectives.exegesis}`;
 // the others let the Senior Research Fellow route by the question.
 const MODE_SPECIALIST = { archaeology: 'archaeology', debate: 'apologetics' };
 
-async function callFellowship(userPrompt, history, chatMode, depth, opts = {}) {
-  return askFellowship(userPrompt, history, MODE_SPECIALIST[chatMode], depth, opts);
+async function callFellowship(userPrompt, history, chatMode, depth, opts = {}, specialistOverride = null) {
+  return askFellowship(userPrompt, history, specialistOverride || MODE_SPECIALIST[chatMode], depth, opts);
 }
 
 // ============================================================================
@@ -689,6 +690,13 @@ const ScholarlyMarkdown = ({ text, isDark }) => {
         }
         return <p key={idx}>{formatInline(line)}</p>;
       })}
+      <FloatingFellowshipBar
+        isDark={isDark}
+        isGenerating={isGenerating}
+        selectedSpecialist={selectedSpecialist}
+        onSelectSpecialist={setSelectedSpecialist}
+        onAsk={(prompt, specialist) => handleRunQuery(prompt, null, null, specialist || null)}
+      />
     </div>
   );
 };
@@ -751,6 +759,7 @@ export default function App() {
 
   // Chat & Research Engine State
   const [chatMode, setChatMode] = useState('exegesis'); // 'exegesis' | 'archaeology' | 'debate' | 'script'
+  const [selectedSpecialist, setSelectedSpecialist] = useState('');
   const [queryInput, setQueryInput] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [messages, setMessages] = useState([
@@ -817,7 +826,7 @@ Choose a multi-topic starter prompt below or enter any biblical passage, artifac
   }, [messages, activeView]);
 
   // Execute Research Query
-  const handleRunQuery = async (overrideText = null, overrideMode = null, explicitVisual = null) => {
+  const handleRunQuery = async (overrideText = null, overrideMode = null, explicitVisual = null, specialistOverride = null) => {
     const prompt = (overrideText ?? queryInput).trim();
     if (!prompt || isGenerating) return;
 
@@ -849,7 +858,19 @@ Choose a multi-topic starter prompt below or enter any biblical passage, artifac
 
     try {
       const recentHistory = messages.filter((m) => m.id !== 'init-welcome').slice(-8);
-      const result = await callFellowship(prompt, recentHistory, modeToUse, prefs.depth);
+      const result = await callFellowship(
+        prompt,
+        recentHistory,
+        modeToUse,
+        prefs.depth,
+        {
+          translation: prefs.translation,
+          lens: prefs.lens,
+          backendMode: prefs.backendMode,
+          preferredModel: prefs.preferredModel,
+        },
+        specialistOverride || selectedSpecialist || null,
+      );
       const aiReply = result.answer;
 
       const postVisual = explicitVisual ? detectedVisual : detectVisualFocus(prompt + ' ' + aiReply);
@@ -1126,8 +1147,7 @@ Choose a multi-topic starter prompt below or enter any biblical passage, artifac
             isDark={isDark}
             onOpenLibrary={() => setActiveView('library')}
             onSelectTopic={(topic) => {
-              setChatMode(topic.mode);
-              setInputText(topic.prompt);
+              handleRunQuery(topic.prompt, topic.mode === 'chat' ? 'exegesis' : topic.mode);
             }}
           />
         )}
@@ -2075,7 +2095,19 @@ Choose a multi-topic starter prompt below or enter any biblical passage, artifac
         {/* ------------------------------------------------------------------ */}
         {/* VIEW 5: RESEARCH NOTEBOOK & YOUTUBE CREATOR STORYBOARD             */}
         {/* ------------------------------------------------------------------ */}
-        {activeView === 'library' && <LibraryView isDark={isDark} />}
+        {activeView === 'library' && (
+          <LibraryView
+            isDark={isDark}
+            onAskAgent={(agentKey, agentName) => {
+              setSelectedSpecialist(agentKey === 'fellow' ? '' : agentKey);
+              setActiveView('workbench');
+              setQueryInput(`Ask ${agentName}: `);
+            }}
+            onAskSource={(sourceId, sourceTitle) => {
+              handleRunQuery(`Summarize what ${sourceTitle} [L:${sourceId}] contributes to biblical scholarship and how to use it in study.`, 'exegesis');
+            }}
+          />
+        )}
 
         {activeView === 'notebook' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -2232,6 +2264,13 @@ Choose a multi-topic starter prompt below or enter any biblical passage, artifac
           </div>
         </div>
       </footer>
+      <FloatingFellowshipBar
+        isDark={isDark}
+        isGenerating={isGenerating}
+        selectedSpecialist={selectedSpecialist}
+        onSelectSpecialist={setSelectedSpecialist}
+        onAsk={(prompt, specialist) => handleRunQuery(prompt, null, null, specialist || null)}
+      />
     </div>
   );
 }

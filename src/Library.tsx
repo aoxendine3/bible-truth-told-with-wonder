@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ExternalLink, Search, ShieldCheck, Users, BookOpenText, ScrollText, Landmark, Hourglass, Church,
-  Lightbulb, Scale, GraduationCap, Activity,
+  Lightbulb, Scale, GraduationCap, Activity, MessageSquare,
 } from 'lucide-react';
 import { fellowshipHealth, type Health } from './fellowshipClient';
 import team from '../functions/src/team.json';
@@ -25,7 +25,15 @@ const ACCESS_LABEL: Record<string, string> = {
   catalogue: 'Free to search',
 };
 
-export function LibraryView({ isDark }: { isDark: boolean }) {
+export function LibraryView({
+  isDark,
+  onAskAgent,
+  onAskSource,
+}: {
+  isDark: boolean;
+  onAskAgent?: (agentKey: string, agentName: string) => void;
+  onAskSource?: (sourceId: string, sourceTitle: string) => void;
+}) {
   const [q, setQ] = useState('');
   const [health, setHealth] = useState<Health | null | 'down'>(null);
   useEffect(() => { fellowshipHealth().then((h) => setHealth(h ?? 'down')); }, []);
@@ -65,12 +73,28 @@ export function LibraryView({ isDark }: { isDark: boolean }) {
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {team.agents.map((a) => (
-            <div key={a.key} className={`rounded-xl border p-4 ${card}`}>
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="font-semibold">{a.name}</span>
-                <span className={`text-[11px] font-mono ${muted}`}>{a.id}</span>
+            <div key={a.key} className={`codex-3d-card flex flex-col justify-between rounded-xl border p-4 ${card}`}>
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-semibold">{a.name}</span>
+                  <span className={`text-[11px] font-mono ${muted}`}>{a.id}</span>
+                </div>
+                <p className={`text-sm mt-1.5 leading-relaxed ${muted}`}>{a.description}</p>
               </div>
-              <p className={`text-sm mt-1.5 leading-relaxed ${muted}`}>{a.description}</p>
+              {onAskAgent && (
+                <button
+                  type="button"
+                  onClick={() => onAskAgent(a.key, a.name)}
+                  className={`codex-3d-pill mt-3 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                    isDark
+                      ? 'bg-[#D4AF37]/15 border-[#D4AF37]/40 text-[#F3E5AB] hover:bg-[#D4AF37]/25'
+                      : 'bg-[#7C3F11]/10 border-[#7C3F11]/30 text-[#7C3F11] hover:bg-[#7C3F11]/20'
+                  }`}
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>Speak to {a.name}</span>
+                </button>
+              )}
             </div>
           ))}
         </div>
@@ -124,25 +148,49 @@ export function LibraryView({ isDark }: { isDark: boolean }) {
               </h3>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((r) => (
-                  <a
+                  <div
                     key={r.id}
-                    href={r.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group relative overflow-hidden rounded-xl border p-4 pl-5 transition hover:-translate-y-0.5 hover:shadow-lg ${card}`}
-                    aria-label={`${r.title} (opens in a new tab)`}
+                    className={`codex-3d-card group relative overflow-hidden flex flex-col justify-between rounded-xl border p-4 pl-5 ${card}`}
                   >
                     <span className="absolute inset-y-0 left-0 w-1" style={{ background: style.hue }} aria-hidden="true" />
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="font-semibold leading-snug">{r.title}</span>
-                      <ExternalLink className="w-4 h-4 shrink-0 opacity-50 group-hover:opacity-100" />
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <a
+                          href={r.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold leading-snug hover:underline"
+                          aria-label={`${r.title} (opens in a new tab)`}
+                        >
+                          {r.title}
+                        </a>
+                        <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${r.title}`}>
+                          <ExternalLink className="w-4 h-4 shrink-0 opacity-50 group-hover:opacity-100" />
+                        </a>
+                      </div>
+                      <p className={`text-sm mt-1.5 leading-relaxed ${muted}`}>{r.description}</p>
                     </div>
-                    <p className={`text-sm mt-1.5 leading-relaxed ${muted}`}>{r.description}</p>
-                    <div className={`mt-2 flex gap-2 text-[11px] ${muted}`}>
-                      <span className="font-mono">[L:{r.id}]</span>
-                      <span>· {ACCESS_LABEL[r.access] ?? r.access}</span>
+                    <div className={`mt-3 flex items-center justify-between gap-2 text-[11px] ${muted}`}>
+                      <div className="flex gap-2">
+                        <span className="font-mono">[L:{r.id}]</span>
+                        <span>· {ACCESS_LABEL[r.access] ?? r.access}</span>
+                      </div>
+                      {onAskSource && (
+                        <button
+                          type="button"
+                          onClick={() => onAskSource(r.id, r.title)}
+                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold border transition ${
+                            isDark
+                              ? 'border-[#D4AF37]/35 text-[#F3E5AB] hover:bg-[#D4AF37]/15'
+                              : 'border-[#7C3F11]/30 text-[#7C3F11] hover:bg-[#7C3F11]/10'
+                          }`}
+                        >
+                          <MessageSquare className="w-3 h-3" />
+                          <span>Ask AI</span>
+                        </button>
+                      )}
                     </div>
-                  </a>
+                  </div>
                 ))}
               </div>
             </div>
