@@ -21,7 +21,7 @@ function endpoint(): Promise<string> {
   if (env) return Promise.resolve(env.replace(/\/$/, ''));
   if (typeof window !== 'undefined') {
     const { hostname, port, protocol, origin } = window.location;
-    if ((hostname === '127.0.0.1' || hostname === 'localhost') && port === '8790') {
+    if ((hostname === '127.0.0.1' || hostname === 'localhost') && (port === '8790' || port === '8791')) {
       return Promise.resolve(origin.replace(/\/$/, ''));
     }
     if (protocol === 'capacitor:' || protocol === 'file:') {

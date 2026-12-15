@@ -27,7 +27,7 @@ export const RECOMMENDED_QUANTIZED_MODELS = [
   { id: "phi4-mini", label: "Phi-4 Mini 3.8B (Q4_K_M)", sizeGb: 2.5, role: "Low-RAM / CPU-only structured reasoning model" },
   { id: "llama3.2:1b", label: "Llama 3.2 1B (Q4_K_M)", sizeGb: 1.3, role: "Ultra-light instant offline fallback model" },
 ];
-const ORIGINS = (process.env.ALLOWED_ORIGINS ?? "https://biblical-research-and-apologia.web.app,https://biblical-research-and-apologia.firebaseapp.com,http://localhost:4173,http://localhost:5173,http://127.0.0.1:8790,http://localhost:8790,capacitor://localhost,http://localhost").split(",");
+const ORIGINS = (process.env.ALLOWED_ORIGINS ?? "https://biblical-research-and-apologia.web.app,https://biblical-research-and-apologia.firebaseapp.com,http://localhost:4173,http://localhost:5173,http://127.0.0.1:8790,http://localhost:8790,http://127.0.0.1:8791,http://localhost:8791,capacitor://localhost,http://localhost").split(",");
 const STATIC_DIR = process.env.STATIC_DIR ? resolve(process.env.STATIC_DIR) : null;
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
