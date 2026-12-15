@@ -1,0 +1,3086 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Bible Truth Told With Wonder — Archaeological Evidence &amp; Firebase AI Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens (Light mode) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --code-surface: #17181a;
+      --code-on-surface: #f2f0ea;
+      --code-muted: #9ea4ad;
+      --code-accent: #f2b705;
+      --code-secondary: #7cc4e8;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-subtle: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #e8f1f4;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-tint: #fdecec;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --positive-tint: #e6f2ec;
+      --warning: #9a5b00;
+      --warning-tint: #fbf1dc;
+      --focus: #1f4e5f;
+
+      /* Dashboard / Tool type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+      --shadow-card: 0 1px 2px rgba(23, 24, 26, 0.08);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #121417;
+      --surface-container-low: #181b1f;
+      --surface-container: #20242a;
+      --surface-container-high: #2a3038;
+      --code-surface: #0d0f12;
+      --code-on-surface: #f2f0ea;
+      --code-muted: #9ea4ad;
+      --code-accent: #f2b705;
+      --code-secondary: #7cc4e8;
+
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #a8aeb8;
+
+      --outline: #f2f0ea;
+      --outline-variant: #2c313a;
+      --outline-subtle: #3a404c;
+
+      --primary: #f2f0ea;
+      --on-primary: #121417;
+      --primary-container: #f2b705;
+      --on-primary-container: #121417;
+      --secondary: #7cc4e8;
+      --secondary-tint: #1b2d38;
+      --tertiary: #f2b705;
+      --tertiary-tint: #2d2512;
+      --error: #f97066;
+      --on-error: #121417;
+      --error-tint: #341818;
+
+      --data-1: #7cc4e8;
+      --data-2: #f2b705;
+      --data-3: #52d19c;
+      --data-4: #f0806e;
+      --data-context: #4b5260;
+
+      --positive: #52d19c;
+      --positive-tint: #162b22;
+      --warning: #f2b705;
+      --warning-tint: #2d2512;
+      --focus: #7cc4e8;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 70ch;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Navigation & Utility Controls */
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.9; }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-subtle);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .btn-gold:hover:not(:disabled) { opacity: 0.92; }
+
+    /* Tags & Status Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-amber { background: var(--tertiary-tint); color: var(--tertiary); }
+    .tag-slate { background: var(--secondary-tint); color: var(--secondary); }
+    .tag-positive { background: var(--positive-tint); color: var(--positive); }
+    .tag-warning { background: var(--warning-tint); color: var(--warning); }
+    .tag-error { background: var(--error-tint); color: var(--error); }
+
+    /* Form Controls with visible labels above */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-subtle);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select {
+      padding-right: 2.25rem;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--on-surface-variant) 50%), linear-gradient(135deg, var(--on-surface-variant) 50%, transparent 50%);
+      background-position: calc(100% - 16px) center, calc(100% - 11px) center;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    .textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--secondary);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2.1rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .kpi-note {
+      font-size: 0.84rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Section 01: Apologia AI Assistant */
+    .ai-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .mode-segmented {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .mode-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn.active {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-card);
+    }
+    .prompt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .prompt-pill {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .prompt-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .prompt-pill.active {
+      background: var(--secondary-tint);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .ai-response-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .ai-response-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .ai-answer-prose {
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .ai-answer-prose h4 {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      margin: var(--space-md) 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .ai-answer-prose p { margin: 0 0 var(--space-sm) 0; }
+    .ai-answer-prose ul { margin: var(--space-xs) 0 var(--space-sm) 0; padding-left: 1.25rem; }
+    .ai-answer-prose li { margin-bottom: var(--space-xs); }
+
+    .citation-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .citation-chip {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .citation-chip strong {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-bottom: 2px;
+    }
+
+    .system-prompt-well {
+      background: var(--code-surface);
+      color: var(--code-on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .history-item {
+      text-align: left;
+      width: 100%;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .history-item:hover { background: var(--surface-container); }
+
+    /* Section 02: Artifact & Manuscript Explorer */
+    .explorer-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .explorer-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    table.dossier-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      z-index: 2;
+    }
+    table.dossier-table tbody tr {
+      border-bottom: 1px solid var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.dossier-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    table.dossier-table tbody tr.selected {
+      background: var(--secondary-tint);
+    }
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .tabular-date {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .detail-dossier {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .spec-item dt {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .spec-item dd {
+      margin: 2px 0 0 0;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .chart-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 320px;
+      margin-top: var(--space-md);
+    }
+
+    /* Darius Models Matrix */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .model-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .model-card.featured {
+      border-color: var(--secondary);
+      box-shadow: inset 0 3px 0 var(--primary-container);
+    }
+
+    /* Section 03: Firebase Schema Visualizer */
+    .schema-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .schema-svg-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .schema-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .schema-node:hover rect.node-box {
+      stroke: var(--secondary);
+      stroke-width: 2;
+    }
+    .schema-node.active rect.node-box {
+      stroke: var(--primary-container);
+      stroke-width: 2.5;
+    }
+
+    /* Section 04: Flutter Sandbox */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: 1fr 84px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .code-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .code-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .code-pre {
+      background: var(--code-surface);
+      color: var(--code-on-surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 440px;
+      overflow-y: auto;
+      margin: 0;
+      border: 1px solid var(--outline-variant);
+    }
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .ai-workspace, .explorer-split, .schema-layout, .sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+      .explorer-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .controls-row {
+        grid-template-columns: 1fr;
+      }
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER & EXECUTIVE SUMMARY -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">DOSSIER 01</span>
+          <span class="dossier-meta">Biblical Archaeology · Epigraphy · Firebase AI Logic</span>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn btn-secondary" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark and light color mode">
+            <i data-lucide="moon" id="theme-icon" aria-hidden="true"></i>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="exportDashboardReport()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Export Dossier</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="reset-state-btn" onclick="handleResetState(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Reset State</span>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="title">Bible Truth Told With Wonder</h1>
+      <p class="standfirst">Empirical archaeological dossiers, manuscript radiometric chronologies, and a Firebase Biblical AI architecture grounded in 49 curated research sources.</p>
+
+      <nav class="nav-strip" aria-label="Dashboard sections">
+        <button type="button" class="nav-link" onclick="scrollToSection('sec-ai')"><span class="index-num">01</span> Apologia AI Assistant</button>
+        <button type="button" class="nav-link" onclick="scrollToSection('sec-explorer')"><span class="index-num">02</span> Artifact &amp; Manuscript Explorer</button>
+        <button type="button" class="nav-link" onclick="scrollToSection('sec-darius')"><span class="index-num">03</span> Darius the Mede Matrix</button>
+        <button type="button" class="nav-link" onclick="scrollToSection('sec-schema')"><span class="index-num">04</span> Firestore &amp; SQL Connect Schema</button>
+        <button type="button" class="nav-link" onclick="scrollToSection('sec-flutter')"><span class="index-num">05</span> Flutter Firebase AI Sandbox</button>
+      </nav>
+    </header>
+
+    <!-- KPI BAND -->
+    <section aria-label="Key corpus metrics">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Grounded Corpus</span><span class="tag tag-amber">VERIFIED</span></div>
+          <div class="kpi-value">49 Sources</div>
+          <div class="kpi-note">Epigraphy, ¹⁴C, SEM/TEM &amp; historical criticism</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Earliest Scriptural Text</span><span class="tag tag-positive">PRE-EXILIC</span></div>
+          <div class="kpi-value">c. 600 BCE</div>
+          <div class="kpi-note">Ketef Hinnom I &amp; II (Num 6:24–26), Jerusalem</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Enoch AI MAE Precision</span><span class="tag tag-slate">PLOS ONE 2025</span></div>
+          <div class="kpi-value">27.9–30.7 yrs</div>
+          <div class="kpi-note">Trained on 24 AMS ¹⁴C Dead Sea Scroll samples</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Historical Models Tracked</span><span class="tag tag-warning">CONTESTED</span></div>
+          <div class="kpi-value">7 Candidates</div>
+          <div class="kpi-note">Darius the Mede (Dan 5:31) &amp; Belshazzar precedent</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: APOLOGIA AI ASSISTANT -->
+    <section id="sec-ai" aria-labelledby="ai-heading">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">01 · INTERACTIVE ASSISTANT</span>
+          <span class="dossier-meta">Firebase AI Logic · Gemini Grounded Synthesis</span>
+        </div>
+        <span class="dossier-meta" id="ai-mode-badge">Mode: Theological Chat</span>
+      </div>
+
+      <h2 class="section-heading" id="ai-heading">Apologia AI Assistant</h2>
+      <p class="section-sub">Interrogate archaeological synchronisms, forensic textile data, and hermeneutical frameworks using pre-loaded system prompts grounded in the 49 notebook sources.</p>
+
+      <div class="ai-workspace" style="margin-top: var(--space-md);">
+        <!-- Left column: Controls + Synthesis Output -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="field-group">
+              <span class="field-label">Query Mode</span>
+              <div class="mode-segmented" role="group" aria-label="Select AI query mode">
+                <button type="button" class="mode-btn active" data-mode="chat" onclick="setQueryMode('chat')">
+                  <i data-lucide="message-square" aria-hidden="true"></i>
+                  <span>Theological Chat</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="summary" onclick="setQueryMode('summary')">
+                  <i data-lucide="book-open" aria-hidden="true"></i>
+                  <span>Scripture Summarization</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="search" onclick="setQueryMode('search')">
+                  <i data-lucide="search" aria-hidden="true"></i>
+                  <span>Semantic Apologia Search</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Pre-Loaded Source Dossiers (System Prompt Presets)</span>
+              <div class="prompt-pills" id="preset-pills"></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ai-query-input">Your Question or Pericope Prompt</label>
+              <textarea id="ai-query-input" class="textarea" placeholder="Ask about Belshazzar's co-regency, Ketef Hinnom silver amulets, Enoch AI redating of 4Q114 Daniel, or Shroud of Turin STURP data…"></textarea>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="lens-select">Hermeneutical Framing</label>
+                <select id="lens-select" class="select" onchange="onLensChange(this.value)">
+                  <option value="balanced">Balanced Historiographical Synthesis</option>
+                  <option value="apologetic">High-Inerrancy &amp; Evidential Apologia</option>
+                  <option value="critical">Historical-Critical &amp; Skeptical Peer Review</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="topk-select">Vector Grounding Depth (Top-K)</label>
+                <select id="topk-select" class="select" onchange="onTopKChange(this.value)">
+                  <option value="3">Top 3 Primary Sources</option>
+                  <option value="5" selected>Top 5 Cross-Referenced Sources</option>
+                  <option value="8">Top 8 Exhaustive Synthesis</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="runApologiaQuery()">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <span>Run Apologia Query</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Output Panel -->
+          <div class="ai-response-box" id="ai-response-box" aria-live="polite">
+            <div class="ai-response-header">
+              <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                <span class="tag tag-amber" id="resp-mode-tag">THEOLOGICAL CHAT</span>
+                <span class="dossier-meta" id="resp-topic-meta">Dossier: Belshazzar's Co-Regency</span>
+              </div>
+              <span class="tag tag-positive" id="resp-confidence-tag">96% SOURCE GROUNDED</span>
+            </div>
+            <div class="ai-answer-prose" id="ai-answer-content"></div>
+            <div class="citation-strip" id="ai-citation-strip"></div>
+          </div>
+        </div>
+
+        <!-- Right column: System Prompt Inspector + Query Log -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="figure-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="field-label">Active Firebase AI System Prompt</span>
+              <button type="button" class="btn btn-secondary" style="min-height: 34px; padding: 0 var(--space-sm); font-size: 0.75rem;" onclick="copySystemPrompt()">
+                <i data-lucide="copy" aria-hidden="true"></i>
+                <span>Copy Prompt</span>
+              </button>
+            </div>
+            <div class="system-prompt-well" id="system-prompt-preview"></div>
+            <div class="inline-status" id="prompt-copy-status" style="margin-top: var(--space-xs);"></div>
+          </div>
+
+          <div class="aside-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="field-label">Saved Query History (Persisted)</span>
+              <span class="dossier-meta" id="history-count">0 queries</span>
+            </div>
+            <div class="history-list" id="query-history-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ARTIFACT & MANUSCRIPT EXPLORER -->
+    <section id="sec-explorer" aria-labelledby="explorer-heading">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">02 · ARCHAEOLOGICAL CORPUS</span>
+          <span class="dossier-meta">Epigraphy · Radiocarbon · Materials Science</span>
+        </div>
+        <span class="dossier-meta" id="explorer-count-badge">Showing 14 records</span>
+      </div>
+
+      <h2 class="section-heading" id="explorer-heading">Artifact &amp; Manuscript Explorer</h2>
+      <p class="section-sub">Filter primary inscriptions, Qumran manuscripts, hydraulic works, and contested forensic case studies to inspect material stratigraphy and scholarly debates.</p>
+
+      <div class="explorer-toolbar" style="margin-top: var(--space-md);">
+        <div class="field-group">
+          <label class="field-label" for="artifact-search">Search Artifacts, Inscriptions, or Biblical Passages</label>
+          <input type="text" id="artifact-search" class="input" placeholder="e.g., Tel Dan, Numbers 6:24, Nabonidus, 4Q114, STURP…" oninput="filterArtifacts()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="artifact-category">Historical Horizon / Discipline</label>
+          <select id="artifact-category" class="select" onchange="filterArtifacts()">
+            <option value="all">All Horizons &amp; Disciplines</option>
+            <option value="epigraphy">Iron Age &amp; Imperial Epigraphy</option>
+            <option value="manuscripts">Manuscripts &amp; AI Paleography</option>
+            <option value="exilic">Exilic &amp; Persian Records</option>
+            <option value="contested">Contested &amp; Forensic Studies</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="artifact-status">Epistemological Status</label>
+          <select id="artifact-status" class="select" onchange="filterArtifacts()">
+            <option value="all">All Consensus Levels</option>
+            <option value="consensus">Broad Scholarly Consensus</option>
+            <option value="debated">Active Academic Debate</option>
+            <option value="unresolved">Unresolved / Disputed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="explorer-split">
+        <div class="table-wrap">
+          <table class="dossier-table" aria-label="Biblical archaeology artifacts and manuscripts">
+            <thead>
+              <tr>
+                <th>Artifact / Site</th>
+                <th>Date</th>
+                <th>Provenance</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="artifact-table-body"></tbody>
+          </table>
+        </div>
+
+        <aside class="detail-dossier" id="artifact-detail-panel" aria-live="polite"></aside>
+      </div>
+
+      <!-- Chart.js Visualization: Enoch AI vs Traditional Paleography -->
+      <div class="chart-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-md);">
+          <div>
+            <span class="tag tag-slate">DEAD SEA SCROLLS CHRONOLOGY SHIFT</span>
+            <h3 class="section-heading" style="margin-top: var(--space-xs);">Enoch AI &amp; ¹⁴C Redating vs. Traditional Paleography</h3>
+            <p class="section-sub">Midpoint comparison (Years BCE) across key Qumran biblical &amp; apocryphal scrolls from the 2025 University of Groningen PLOS One study (Popović et al.). Negative values denote BCE dates.</p>
+          </div>
+          <div class="field-group" style="min-width: 220px;">
+            <label class="field-label" for="chart-metric-select">Display Metric</label>
+            <select id="chart-metric-select" class="select" onchange="updateEnochChart()">
+              <option value="comparison">Midpoint BCE: Traditional vs. Enoch AI / ¹⁴C</option>
+              <option value="shift">Chronological Shift Older (Years)</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="enoch-chart" aria-label="Chart comparing Enoch AI radiocarbon dating against traditional paleographic estimates"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: DARIUS THE MEDE CANDIDATE MATRIX -->
+    <section id="sec-darius" aria-labelledby="darius-heading">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">03 · COMPARATIVE MATRIX</span>
+          <span class="dossier-meta">Daniel 5:31 · Daniel 6 · Daniel 9:1</span>
+        </div>
+        <span class="dossier-meta">7 Scholarly Hypotheses</span>
+      </div>
+
+      <h2 class="section-heading" id="darius-heading">Darius the Mede: Seven Candidate Models &amp; The Belshazzar Precedent</h2>
+      <p class="section-sub">Evaluating how ancient records (Nabonidus Chronicle ABC 7, Xenophon's Cyropaedia, Behistun Inscription, Harran Stele, and Aeschylus) align with Daniel's Median monarch.</p>
+
+      <div class="aside-box" style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div style="max-width: 72ch;">
+          <span class="tag tag-amber">EPISTEMOLOGICAL PRECEDENT · 1854</span>
+          <strong style="display: block; margin-top: var(--space-xs);">The Belshazzar Vindication (Nabonidus Cylinders at Ur)</strong>
+          <span style="font-size: 0.9rem; color: var(--on-surface-variant);">Before 1854, critics considered Belshazzar (Daniel 5) fictional because Herodotus and Xenophon named only Nabonidus. Cuneiform cylinders from Ur confirmed Belshazzar was Nabonidus's eldest son and co-regent in Babylon while Nabonidus resided at Tema—explaining why Daniel was offered the <em>third</em> highest rank (Daniel 5:16).</span>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="loadPresetAndScroll('belshazzar')">Ask AI About Precedent</button>
+      </div>
+
+      <div class="models-grid" id="darius-models-grid"></div>
+    </section>
+
+    <!-- SECTION 04: FIRESTORE & FIREBASE DATA CONNECT SQL VISUALIZER -->
+    <section id="sec-schema" aria-labelledby="schema-heading">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">04 · BACKEND ARCHITECTURE</span>
+          <span class="dossier-meta">Cloud Firestore (NoSQL + Vector) · Data Connect (PostgreSQL)</span>
+        </div>
+        <span class="dossier-meta" id="schema-mode-badge">Engine: Cloud Firestore</span>
+      </div>
+
+      <h2 class="section-heading" id="schema-heading">Firestore &amp; Firebase SQL Connect Schema Visualizer</h2>
+      <p class="section-sub">Click any entity node in the relational diagram to inspect document fields, PostgreSQL Data Connect GraphQL types, 768-dim vector indexes, and live sample records.</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: var(--space-md) 0;">
+        <div class="mode-segmented" role="group" aria-label="Select Firebase database engine">
+          <button type="button" class="mode-btn active" data-db="firestore" onclick="setDbMode('firestore')">Cloud Firestore + Vector Search</button>
+          <button type="button" class="mode-btn" data-db="sqlconnect" onclick="setDbMode('sqlconnect')">Firebase Data Connect (PostgreSQL)</button>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="simulateSemanticLookup()">
+          <i data-lucide="cpu" aria-hidden="true"></i>
+          <span>Simulate RAG Vector Join</span>
+        </button>
+      </div>
+
+      <div class="schema-layout">
+        <div class="schema-svg-wrap">
+          <svg id="schema-svg" viewBox="0 0 680 410" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive entity relationship diagram for Firebase Biblical AI">
+            <defs>
+              <marker id="arrow-rel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+              </marker>
+            </defs>
+
+            <!-- Relationship lines -->
+            <line x1="210" y1="85" x2="265" y2="85" stroke="var(--secondary)" stroke-width="1.8" marker-end="url(#arrow-rel)" />
+            <line x1="455" y1="85" x2="500" y2="85" stroke="var(--secondary)" stroke-width="1.8" marker-end="url(#arrow-rel)" />
+            <line x1="120" y1="150" x2="120" y2="235" stroke="var(--secondary)" stroke-width="1.8" marker-end="url(#arrow-rel)" />
+            <line x1="360" y1="150" x2="360" y2="235" stroke="var(--data-2)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-rel)" />
+            <line x1="215" y1="305" x2="265" y2="305" stroke="var(--secondary)" stroke-width="1.8" marker-end="url(#arrow-rel)" />
+            <line x1="455" y1="305" x2="500" y2="305" stroke="var(--data-3)" stroke-width="1.8" marker-end="url(#arrow-rel)" />
+
+            <!-- Node 1: artifacts -->
+            <g class="schema-node active" id="node-artifacts" onclick="selectSchemaEntity('artifacts')">
+              <rect class="node-box" x="20" y="25" width="190" height="125" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="20" y="25" width="190" height="30" rx="6" fill="var(--secondary)" />
+              <text x="32" y="45" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">artifacts</text>
+              <text x="32" y="75" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11">PK id: string</text>
+              <text x="32" y="95" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">title, era, provenance</text>
+              <text x="32" y="115" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">consensus_status: enum</text>
+              <text x="32" y="135" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">17 indexed records</text>
+            </g>
+
+            <!-- Node 2: scripture_synchronisms -->
+            <g class="schema-node" id="node-scripture_synchronisms" onclick="selectSchemaEntity('scripture_synchronisms')">
+              <rect class="node-box" x="265" y="25" width="190" height="125" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="265" y="25" width="190" height="30" rx="6" fill="var(--secondary)" />
+              <text x="277" y="45" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">synchronisms</text>
+              <text x="277" y="75" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11">PK id / FK artifact_id</text>
+              <text x="277" y="95" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">book, chapter, verse</text>
+              <text x="277" y="115" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">corroboration_type</text>
+              <text x="277" y="135" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">Many-to-Many link</text>
+            </g>
+
+            <!-- Node 3: darius_models -->
+            <g class="schema-node" id="node-darius_models" onclick="selectSchemaEntity('darius_models')">
+              <rect class="node-box" x="500" y="25" width="165" height="125" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="500" y="25" width="165" height="30" rx="6" fill="var(--primary)" />
+              <text x="512" y="45" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">darius_models</text>
+              <text x="512" y="75" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11">PK candidate_id</text>
+              <text x="512" y="95" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">scholars[], sources</text>
+              <text x="512" y="115" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">dan_fit, objections</text>
+              <text x="512" y="135" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">7 candidate rows</text>
+            </g>
+
+            <!-- Node 4: manuscript_datings -->
+            <g class="schema-node" id="node-manuscript_datings" onclick="selectSchemaEntity('manuscript_datings')">
+              <rect class="node-box" x="20" y="235" width="195" height="135" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="20" y="235" width="195" height="30" rx="6" fill="var(--data-3)" />
+              <text x="32" y="255" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">manuscript_datings</text>
+              <text x="32" y="285" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11">PK siglum (4Q114, 1QIsa)</text>
+              <text x="32" y="305" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">c14_range, enoch_ai_est</text>
+              <text x="32" y="325" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">trad_paleography_est</text>
+              <text x="32" y="345" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">MAE ±27.9–30.7 yrs</text>
+            </g>
+
+            <!-- Node 5: apologia_chunks -->
+            <g class="schema-node" id="node-apologia_chunks" onclick="selectSchemaEntity('apologia_chunks')">
+              <rect class="node-box" x="265" y="235" width="190" height="135" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="265" y="235" width="190" height="30" rx="6" fill="var(--primary-container)" />
+              <text x="277" y="255" fill="var(--on-primary-container)" font-family="Geist Mono, monospace" font-size="12" font-weight="700">apologia_chunks</text>
+              <text x="277" y="285" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11">PK chunk_id</text>
+              <text x="277" y="305" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">source_id (1..49)</text>
+              <text x="277" y="325" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11">embedding: Vector(768)</text>
+              <text x="277" y="345" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">Cosine ANN Index</text>
+            </g>
+
+            <!-- Node 6: query_sessions -->
+            <g class="schema-node" id="node-query_sessions" onclick="selectSchemaEntity('query_sessions')">
+              <rect class="node-box" x="500" y="235" width="165" height="135" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <rect x="500" y="235" width="165" height="30" rx="6" fill="var(--primary)" />
+              <text x="512" y="255" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">query_sessions</text>
+              <text x="512" y="285" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11">PK session_id</text>
+              <text x="512" y="305" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">mode: chat|summary|rag</text>
+              <text x="512" y="325" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">cited_chunk_ids[]</text>
+              <text x="512" y="345" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10">App Check Secured</text>
+            </g>
+          </svg>
+          <p id="rag-simulation-note" style="margin: var(--space-sm) 0 0 0; font-size: 0.85rem; color: var(--secondary); font-weight: 500;">Tip: Click any collection/table node above to inspect its schema definition and sample payload.</p>
+        </div>
+
+        <div class="figure-card" id="schema-inspector" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: FLUTTER + FIREBASE SETUP SANDBOX -->
+    <section id="sec-flutter" aria-labelledby="flutter-heading">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">05 · FLUTTER INTEGRATION</span>
+          <span class="dossier-meta">Firebase AI Logic · Client-Side Gemini Without Exposed Keys</span>
+        </div>
+        <span class="dossier-meta">Dart 3.x · Flutter SDK</span>
+      </div>
+
+      <h2 class="section-heading" id="flutter-heading">Flutter &amp; Firebase AI Logic Setup Sandbox</h2>
+      <p class="section-sub">Configure model parameters, backend grounding, and App Check enforcement to generate production-ready Flutter Dart code that calls Gemini securely via Firebase AI Logic.</p>
+
+      <div class="sandbox-grid" style="margin-top: var(--space-md);">
+        <!-- Left Config Panel -->
+        <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="sb-model">Gemini Model (via Firebase AI Logic)</label>
+            <select id="sb-model" class="select" onchange="updateFlutterCode()">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Low-Latency Apologia Chat)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Epigraphic Reasoning)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sb-mode">Default Query Mode</label>
+            <select id="sb-mode" class="select" onchange="updateFlutterCode()">
+              <option value="theological_chat">Theological Chat (System Instruction Grounded)</option>
+              <option value="scripture_summary">Scripture Summarization (Structured JSON)</option>
+              <option value="semantic_search">Semantic Apologia Search (Vector RAG)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sb-backend">Grounding Data Source</label>
+            <select id="sb-backend" class="select" onchange="updateFlutterCode()">
+              <option value="firestore">Cloud Firestore (findNearest Vector Search)</option>
+              <option value="dataconnect">Firebase Data Connect (PostgreSQL + GraphQL)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sb-temp-num">Model Temperature (0.0 Deterministic — 1.0 Creative)</label>
+            <div class="slider-pair">
+              <input type="range" id="sb-temp-slider" min="0" max="1" step="0.05" value="0.25" oninput="syncTempFromSlider(this.value)">
+              <input type="number" id="sb-temp-num" class="input" min="0" max="1" step="0.05" value="0.25" oninput="syncTempFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sb-appcheck">Firebase App Check Protection</label>
+            <select id="sb-appcheck" class="select" onchange="updateFlutterCode()">
+              <option value="true">Enabled (Play Integrity / DeviceCheck)</option>
+              <option value="false">Disabled (Local Emulator Only)</option>
+            </select>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-xs);">
+            <span class="field-label">Security Note</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.85rem; color: var(--on-surface-variant);">Firebase AI Logic acts as a secure proxy intermediary so your Flutter binary never embeds raw Gemini API keys.</p>
+          </div>
+        </div>
+
+        <!-- Right Code Viewer -->
+        <div class="figure-card">
+          <div class="code-header">
+            <div class="code-tabs" role="tablist" aria-label="Configuration files">
+              <button type="button" class="mode-btn active" data-file="dart" onclick="setCodeTab('dart')">apologia_service.dart</button>
+              <button type="button" class="mode-btn" data-file="pubspec" onclick="setCodeTab('pubspec')">pubspec.yaml</button>
+              <button type="button" class="mode-btn" data-file="rules" onclick="setCodeTab('rules')" id="rules-tab-label">firestore.rules</button>
+            </div>
+            <div style="display: flex; gap: var(--space-xs);">
+              <button type="button" class="btn btn-secondary" style="min-height: 38px;" onclick="copyFlutterCode()">
+                <i data-lucide="copy" aria-hidden="true"></i>
+                <span>Copy</span>
+              </button>
+              <button type="button" class="btn btn-primary" style="min-height: 38px;" onclick="downloadFlutterCode()">
+                <i data-lucide="file-down" aria-hidden="true"></i>
+                <span>Download File</span>
+              </button>
+            </div>
+          </div>
+          <pre class="code-pre" id="flutter-code-output"></pre>
+          <div class="inline-status" id="code-action-status" style="margin-top: var(--space-xs);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="aside-box" aria-label="Research sources and methodology">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-pill">SOURCES &amp; ATTRIBUTION</span>
+        <span class="dossier-meta">Compiled from 49 Grounded Archaeological, Epigraphic &amp; Theological Sources</span>
+      </div>
+      <p style="margin: 0; font-size: 0.85rem; color: var(--on-surface-variant); max-width: 95ch;">
+        Grounded in peer-reviewed studies and historical archives including: Popović, Dhali, Schomaker et al. (PLOS One 2025, University of Groningen Enoch AI Dead Sea Scrolls dating); Gabriel Barkay &amp; Lundberg/Vaughn/Zuckerman (Ketef Hinnom silver amulets); Avraham Biran &amp; Joseph Naveh (Tel Dan Stele); Mesha Stele, Nabonidus Cylinders (Ur), Nabonidus Chronicle (ABC 7), Cyrus Cylinder, Elephantine Papyri, Merneptah Stele, Kurkh Monolith, Black Obelisk, and Sennacherib's Annals; Steven D. Anderson &amp; Paul J. Tanner vs. John C. Whitcomb, William H. Shea, H.H. Rowley, and Grabbe (Darius the Mede models); STURP (1978), Di Lazzaro et al. (Entropy 2020), and MDPI Textiles (2025) on the Shroud of Turin; Scott Stripling, van der Veen &amp; Galil vs. Maeir, Rollston, Mazar &amp; Yahalom-Mack (Mount Ebal lead object); Silvia et al. (2024) &amp; LeCompte/Bunch vs. Jaret &amp; Harris (2022) and Boslough (Tall el-Hammam airburst debate); plus Troeltschian historical criticism and evangelical inerrancy literature.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA LAYER (Strictly backtick template literals, no trailing commas)
+    // =========================================================================
+
+    const PRESET_DOSSIERS = [
+      {
+        id: `belshazzar`,
+        label: `Belshazzar's Co-Regency`,
+        topic: `Belshazzar's Co-Regency & Third Ruler (Daniel 5)`,
+        confidence: `99% ARCHAEOLOGICALLY VINDICATED`,
+        systemPrompt: `You are the Apologia AI Assistant for Bible Truth Told With Wonder.
+GROUNDING: Nabonidus Cylinders (Ur, 1854), Babylonian administrative tablets, Daniel 5:16.
+TASK: Explain how the 1854 discovery resolved the Belshazzar argument from silence, clarifying Nabonidus's residence at Tema and Belshazzar's co-regency as #2 ruler.`,
+        responses: {
+          chat: {
+            balanced: `<h4>From "Fictional Monarch" to Epigraphic Co-Regent</h4>
+              <p>Prior to 1854, critical historians routinely classified Belshazzar (Daniel 5) as a literary invention because classical Greek historians—Herodotus and Xenophon—named only <strong>Nabonidus</strong> as the last king of Babylon.</p>
+              <p>Excavations at Ur in 1854 recovered the <strong>Nabonidus Cylinders</strong> (c. 550 BCE), written in Akkadian cuneiform, which explicitly name <em>Belshazzar</em> (Bel-šar-uṣur) as Nabonidus's eldest son and co-regent. While Nabonidus spent roughly a decade at the Arabian oasis of Tema, Belshazzar exercised royal authority in Babylon.</p>
+              <h4>Why Daniel Was Offered "Third Place" (Daniel 5:16)</h4>
+              <p>This co-regency structure explains a subtle detail in Daniel 5:16: Belshazzar promises Daniel rule as the <strong>third</strong> highest authority in the kingdom, because Nabonidus held the first rank and Belshazzar himself held the second.</p>`,
+            apologetic: `<h4>A Landmark Refutation of Arguments from Silence</h4>
+              <p>The Belshazzar discovery stands as the premier epistemological precedent in biblical historiography. Skeptics dismissed Daniel 5 for centuries solely on an argument from silence in surviving Greco-Roman records.</p>
+              <p>Once the 1854 Ur cuneiform cylinders and Babylonian contract texts surfaced, they confirmed not merely Belshazzar's existence, but his precise constitutional role as second-in-command during Nabonidus's sojourn in Tema—validating Daniel 5:16's "third ruler" offer down to the court hierarchy.</p>`,
+            critical: `<h4>Co-Regency Confirmed; Literary Details Still Evaluated</h4>
+              <p>Mainstream Assyriology fully acknowledges that the Nabonidus Cylinders and Verse Account of Nabonidus verify Belshazzar as Nabonidus's son and acting regent in Babylon during Nabonidus's absence at Tema.</p>
+              <p>Critical scholarship notes, however, that cuneiform texts still refer to Belshazzar formally as "crown prince" (<em>mār šarri</em>) rather than sovereign king, and that later Persian-era or Hellenistic traditions occasionally compressed Neo-Babylonian succession details (e.g., calling Nebuchadnezzar his "father").</p>`
+          },
+          summary: {
+            balanced: `<h4>Pericope &amp; Synchronism: Daniel 5:1–31</h4>
+              <ul>
+                <li><strong>Biblical Text:</strong> Belshazzar hosts a royal banquet on Babylon's final night and elevates Daniel to <em>third ruler</em> (Dan 5:16, 29).</li>
+                <li><strong>Primary Witness:</strong> Nabonidus Cylinders from Ur (COS 2.120, c. 550 BCE) &amp; Babylonian administrative tablets.</li>
+                <li><strong>Historical Fit:</strong> Nabonidus (#1) resided at Tema; Belshazzar (#2) governed Babylon; Daniel (#3) filled the highest available ministerial rank.</li>
+              </ul>`,
+            apologetic: `<h4>Scriptural Precision Confirmed in Cuneiform</h4>
+              <ul>
+                <li><strong>Daniel 5:16, 29:</strong> Offering the third place in the kingdom reflects eyewitness knowledge of Neo-Babylonian dual governance.</li>
+                <li><strong>BM Cylinders of Nabonidus:</strong> Prayer for "Belshazzar, my eldest son" establishes royal co-regency prior to 539 BCE.</li>
+              </ul>`,
+            critical: `<h4>Textual &amp; Cuneiform Comparison: Daniel 5</h4>
+              <ul>
+                <li><strong>Confirmed:</strong> Belshazzar was real, eldest son of Nabonidus, and commanded Babylon while Nabonidus was at Tema.</li>
+                <li><strong>Nuance:</strong> Babylonian contract tablets still dated regnal years to Nabonidus, illustrating how co-regents could be omitted from standard legal dating formulas.</li>
+              </ul>`
+          },
+          search: {
+            balanced: `<h4>Semantic Match: Belshazzar Co-Regency Corpus</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.91):</strong> Ur Cylinders (1854), Daniel 5:16 third-ruler syntax, and Steven Anderson's co-regency analogy for why Babylonian contract tablets omit secondary co-regents.</p>`,
+            apologetic: `<h4>Semantic Match: Apologetic Precedent</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.93):</strong> Nabonidus Cylinders (Ur), Tema sojourn records, and "Arguments from Silence Disproven" dossier.</p>`,
+            critical: `<h4>Semantic Match: Assyriological Context</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.89):</strong> BM Nabonidus Cylinders, Babylonian Chronicles, and Neo-Babylonian crown-prince regency terminology.</p>`
+          }
+        },
+        citations: [
+          { source: `Nabonidus Cylinders (Ur, 1854)`, detail: `Akkadian cuneiform naming Belshazzar as eldest son` },
+          { source: `Daniel 5:16, 29`, detail: `Offer of third place in the kingdom` },
+          { source: `Anderson (2014 / 2020)`, detail: `Co-regency omission pattern in contract texts` }
+        ]
+      },
+      {
+        id: `darius`,
+        label: `Darius the Mede Models`,
+        topic: `Darius the Mede: Seven Scholarly Candidate Models`,
+        confidence: `UNRESOLVED · 7 ACTIVE MODELS`,
+        systemPrompt: `You are the Apologia AI Assistant for Bible Truth Told With Wonder.
+GROUNDING: Daniel 5:31, 6:1, 6:28, 9:1; Nabonidus Chronicle (ABC 7); Xenophon's Cyropaedia; Behistun Inscription; Harran Stele; Aeschylus.
+TASK: Compare the primary candidate identifications for Darius the Mede fairly—Cyaxares II, Ugbaru/Gubaru, Cyrus dual-title, Cambyses II, Astyages, Uncertain Historical, and Literary Fiction.`,
+        responses: {
+          chat: {
+            balanced: `<h4>Weighing the Seven Identifications of Darius the Mede</h4>
+              <p>No surviving extra-biblical cuneiform text explicitly names a "Darius the Mede" reigning between Babylon's fall (Oct 539 BCE) and Cyrus the Great. Scholarship therefore evaluates seven competing models:</p>
+              <ul>
+                <li><strong>Cyaxares II (Anderson 2014, Josephus, Jerome):</strong> Based on Xenophon's <em>Cyropaedia</em>, Astyages had a son, Cyaxares II, who allied with his nephew Cyrus and received a Babylonian palace until his death ~537 BCE. Supported indirectly by the Behistun Inscription (rebellions claiming Cyaxares's lineage), Harran Stele (546/5 BCE), and Aeschylus.</li>
+                <li><strong>Ugbaru / Gubaru (Whitcomb, Shea):</strong> The <em>Nabonidus Chronicle</em> records Ugbaru entering Babylon Oct 12, 539 BCE, and Gubaru appointing sub-governors. Critiques note Ugbaru died within weeks and Gubaru's later contract texts begin in Cyrus's year 4.</li>
+                <li><strong>Cyrus Dual-Title (Wiseman 1965):</strong> Reads Daniel 6:28 epexegetically ("reign of Darius, <em>that is</em>, Cyrus the Persian"), leveraging Cyrus's Median maternal lineage via Mandane.</li>
+                <li><strong>Mainstream Critical View (Rowley, Grabbe):</strong> Views Darius the Mede as a composite literary figure reflecting later Median-Persian historical memory.</li>
+              </ul>`,
+            apologetic: `<h4>Why Cyaxares II &amp; Co-Regency Best Reconcile Daniel 5–9</h4>
+              <p>Steven Anderson's 2014 reappraisal (supported by Kirk MacGregor and Paul Tanner) recovers the classical view held from Josephus and Jerome until the 1870s: <strong>Cyaxares II</strong>, son of Astyages (Daniel 9:1's Ahasuerus).</p>
+              <p>Key corroborations outside Xenophon include the <strong>Behistun Inscription</strong> (Median rebels claimed descent from Cyaxares, implying he was the final Median king), the <strong>Harran Stele</strong> (noting a "king in the land of the Medes" in 546/5 BCE after Cyrus supposedly conquered Media in 550 BCE), and <strong>Aeschylus's Persians</strong>, which places two Median rulers before Cyrus.</p>`,
+            critical: `<h4>Why Mainstream Historiography Sees a Historical Difficulty</h4>
+              <p>According to the <em>Nabonidus Chronicle</em> (ABC 7) and Herodotus, Cyrus defeated Astyages in 550 BCE and ruled Media directly when Babylon fell in 539 BCE. Babylonian contract tablets from late 539 BCE onward are dated immediately to "Cyrus, King of Babylon, King of Lands."</p>
+              <p>While proposals like Gubaru (not called "king" in cuneiform) or Cyaxares II (absent from Babylonian royal inscriptions and Herodotus) attempt harmonization, critical scholars treat "Darius the Mede" as an unresolved historiographical problem—possibly conflating Darius I with Median traditions.</p>`
+          },
+          summary: {
+            balanced: `<h4>Scripture Snapshot: Daniel 5:31; 6:1, 28; 9:1</h4>
+              <ul>
+                <li><strong>Dan 5:31:</strong> "Darius the Mede received the kingdom, being about sixty-two years old."</li>
+                <li><strong>Dan 9:1:</strong> Identified as "son of Ahasuerus [Astyages], of Median descent, who was made king (<em>hōmlak</em>) over the realm of the Chaldeans."</li>
+                <li><strong>Key Tension:</strong> Reconciling Daniel's passive appointment ("received" / "made king") with Cyrus's 539 BCE Babylonian conquest records.</li>
+              </ul>`,
+            apologetic: `<h4>Harmonizing Daniel 6 &amp; 9 with Medo-Persian Records</h4>
+              <ul>
+                <li><strong>Passive Verbs (<em>hōmlak</em>):</strong> Indicate derived or shared authority—fitting either Cyaxares II receiving Babylon from general Cyrus or Gubaru appointed governor.</li>
+                <li><strong>Dan 6:28:</strong> Transitions naturally from Darius's reign to Cyrus's sole reign after Cyaxares II's death c. 537 BCE.</li>
+              </ul>`,
+            critical: `<h4>Textual &amp; Chronological Profile of Daniel 5–9</h4>
+              <ul>
+                <li><strong>Dan 5:31 &amp; 6:1:</strong> Depicts a Median king appointing 120 satraps over Babylon immediately after Belshazzar's death.</li>
+                <li><strong>Extra-Biblical Gap:</strong> Neither Nabonidus Chronicle nor Cyrus Cylinder records a Median king ruling Babylon between Nabonidus and Cyrus.</li>
+              </ul>`
+          },
+          search: {
+            balanced: `<h4>Semantic Match: Darius the Mede Corpus</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.90):</strong> Anderson (2020) 7-view taxonomy, Nabonidus Chronicle ABC 7 (Oct 539 BCE), Behistun &amp; Harran Stele clues, and Whitcomb/Shea Gubaru debate.</p>`,
+            apologetic: `<h4>Semantic Match: Cyaxares II &amp; Co-Regency</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.92):</strong> Xenophon Cyropaedia, Aeschylus Persians, Behistun Median lineage claims, and Tanner/MacGregor endorsements.</p>`,
+            critical: `<h4>Semantic Match: Historiographical Critique</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.91):</strong> Rowley (1935), Nabonidus Chronicle Astyages capture (550 BCE), and Babylonian contract tablet regnal dating.</p>`
+          }
+        },
+        citations: [
+          { source: `Nabonidus Chronicle (ABC 7)`, detail: `Fall of Babylon (Oct 539 BCE), Ugbaru & Gubaru` },
+          { source: `Anderson (2014, 2020)`, detail: `Cyaxares II, Behistun, Harran Stele & Aeschylus` },
+          { source: `Whitcomb (1959) / Wiseman (1965)`, detail: `Gubaru governor vs. Cyrus dual-title models` }
+        ]
+      },
+      {
+        id: `ketef`,
+        label: `Ketef Hinnom Scrolls`,
+        topic: `Ketef Hinnom Silver Amulets (c. 600 BCE)`,
+        confidence: `98% CONSENSUS PRE-EXILIC WITNESS`,
+        systemPrompt: `You are the Apologia AI Assistant for Bible Truth Told With Wonder.
+GROUNDING: Gabriel Barkay (1979 excavation, 1989/1992 pub), 2004 microscopic imaging study (Barkay, Lundberg, Vaughn, Zuckerman), Numbers 6:24-26.
+TASK: Detail the physical dimensions, Paleo-Hebrew epigraphy, dating verification, and impact on Pentateuchal source theories.`,
+        responses: {
+          chat: {
+            balanced: `<h4>Oldest Surviving Biblical Text Witness</h4>
+              <p>In 1979, archaeologist Gabriel Barkay excavated First Temple burial caves on the western slope of Jerusalem's Hinnom Valley. Inside a repository, conservators recovered two tiny, tightly rolled silver funerary amulets: <strong>Ketef Hinnom I</strong> (97 × 29 mm unrolled) and <strong>Ketef Hinnom II</strong> (39 × 11 mm).</p>
+              <p>Unrolling the oxidized silver required three years of delicate conservation. In 2004, advanced microscopic photographic imaging by Barkay, Lundberg, Vaughn, and Zuckerman confirmed the Paleo-Hebrew paleography dates to the <strong>late 7th or early 6th century BCE</strong> (c. 600 BCE)—before the 586 BCE Babylonian destruction of Jerusalem and roughly 400 years older than the earliest Dead Sea Scrolls.</p>
+              <h4>Biblical Text Preserved</h4>
+              <p>Both plaques preserve an early form of the <strong>Aaronic Priestly Blessing (Numbers 6:24–26)</strong>, alongside covenantal confession language paralleling Deuteronomy 7:9 and the earliest extra-biblical Jerusalem witness to the Tetragrammaton (YHWH).</p>`,
+            apologetic: `<h4>Pre-Exilic Proof Against Late Pentateuchal Composition</h4>
+              <p>Before the 2004 imaging study settled the paleographic debate, several critics argued the Priestly Blessing in Numbers 6 was a post-exilic Priestly (P) composition created centuries after Moses.</p>
+              <p>Ketef Hinnom I &amp; II prove definitively that the liturgical wording of Numbers 6:24–26 and covenantal formulas from Deuteronomy 7:9 were already established, sacred, and circulating in Jerusalem prior to the 586 BCE exile—confirming remarkable textual stability into the later Masoretic tradition.</p>`,
+            critical: `<h4>Epigraphic Value &amp; Source-Critical Nuance</h4>
+              <p>Palaeographer P. Kyle McCarter Jr. noted that the 2004 photographic analysis settled the pre-exilic (late Iron II) date of the plaques. Scholars universally regard them as the earliest surviving artifact bearing biblical-parallel text.</p>
+              <p>At the same time, critical scholars observe slight textual variants compared to the Masoretic Text of Numbers 6:24–26 (such as shorter protective formulas on Amulet II) and note that the existence of an oral or liturgical priestly blessing in 600 BCE does not by itself date the final redaction of the entire Book of Numbers.</p>`
+          },
+          summary: {
+            balanced: `<h4>Textual Parallel: Numbers 6:24–26 &amp; Deut 7:9</h4>
+              <ul>
+                <li><strong>Amulet I (97 × 29 mm):</strong> Confessional prologue echoing Deut 7:9 / Neh 1:5 / Dan 9:4, followed by the Priestly Blessing ("May YHWH bless you and keep you…").</li>
+                <li><strong>Amulet II (39 × 11 mm):</strong> Invokes YHWH as "warrior/helper and rebuker of evil," followed by the condensed Aaronic blessing.</li>
+                <li><strong>Museum Location:</strong> Israel Museum, Jerusalem.</li>
+              </ul>`,
+            apologetic: `<h4>Pre-Exilic Scriptural Witness</h4>
+              <ul>
+                <li><strong>Date:</strong> c. 600 BCE (First Temple Period), 400+ years prior to Qumran.</li>
+                <li><strong>Continuity:</strong> Despite shifting from Paleo-Hebrew to Aramaic square script after the exile, the core Hebrew blessing matches our Masoretic Text.</li>
+              </ul>`,
+            critical: `<h4>Epigraphic Summary: Ketef Hinnom I &amp; II</h4>
+              <ul>
+                <li><strong>Artifact Type:</strong> Incised silver apotropaic neck amulets in Paleo-Hebrew script.</li>
+                <li><strong>Textual Variants:</strong> Amulet II omits the middle clause of Num 6:25–26, reflecting liturgical adaptation for funerary protection.</li>
+              </ul>`
+          },
+          search: {
+            balanced: `<h4>Semantic Match: Ketef Hinnom Silver Scrolls</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.94):</strong> Barkay (1979/1992), 2004 microscopic imaging confirmation, Numbers 6:24–26 comparison, and Paleo-Hebrew epigraphy.</p>`,
+            apologetic: `<h4>Semantic Match: Textual Transmission Integrity</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.95):</strong> Pre-exilic Torah witness, Tetragrammaton occurrence, and Masoretic continuity.</p>`,
+            critical: `<h4>Semantic Match: Iron Age II Jerusalem Funerary Epigraphy</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.91):</strong> Hinnom Valley repository stratigraphy, McCarter paleographic assessment, and liturgical variant analysis.</p>`
+          }
+        },
+        citations: [
+          { source: `Barkay et al. (1979, 2004)`, detail: `Microscopic imaging dating to c. 600 BCE` },
+          { source: `Numbers 6:24–26; Deut 7:9`, detail: `Aaronic Blessing & covenantal confession` },
+          { source: `Israel Museum, Jerusalem`, detail: `KH I (97×29 mm) & KH II (39×11 mm)` }
+        ]
+      },
+      {
+        id: `teldan`,
+        label: `Tel Dan Stele`,
+        topic: `Tel Dan Stele & "House of David" Epigraphy`,
+        confidence: `97% CONSENSUS DYNASTIC REFERENCE`,
+        systemPrompt: `You are the Apologia AI Assistant for Bible Truth Told With Wonder.
+GROUNDING: Avraham Biran (1993–1994 Tel Dan excavations), 9th c. BCE Old Aramaic black basalt stele, "bytdwd" (House of David), Mesha Stele parallel (Lemaire).
+TASK: Explain how the Tel Dan Stele transformed the minimalist/maximalist debate over King David.`,
+        responses: {
+          chat: {
+            balanced: `<h4>The End of the "Mythological David" Hypothesis</h4>
+              <p>Prior to 1993, no extra-biblical inscription had ever mentioned the name "David," leading some minimalist historians to compare King David to King Arthur. In 1993–1994, excavations led by Avraham Biran at Tel Dan in northern Israel uncovered three fragments of a 9th-century BCE black basalt victory monument written in Old Aramaic.</p>
+              <p>Commissioned by an Aramean king (almost certainly Hazael of Aram-Damascus), lines 8–9 boast of defeating the "king of Israel" and the king of the <strong>"House of David" (<em>bytdwd</em>)</strong>. Written by a hostile foreign neighbor roughly 150–200 years after David's traditional reign, it constitutes indisputable extra-biblical evidence that David was remembered as the historical founder of Judah's royal dynasty.</p>`,
+            apologetic: `<h4>Hostile Witness Confirmation of the Davidic Dynasty</h4>
+              <p>As archaeologist Yosef Garfinkel summarized, the Tel Dan Stele collapsed the "mythological David" paradigm overnight. Because the stele was erected by an Aramean enemy boasting of military victory, the author had zero incentive to invent an Israelite royal founder.</p>
+              <p>Reinforced by André Lemaire's restoration of "House of David" in the contemporary Moabite Mesha Stele, two independent West Semitic monuments confirm David's historical dynasty and align with 2 Kings 8–9.</p>`,
+            critical: `<h4>Dynastic Founder Confirmed; Imperial Scale Debated</h4>
+              <p>Virtually all mainstream epigraphers today accept <em>bytdwd</em> as "House of David" (comparable to Assyrian "Bit-Humri" for the House of Omri). As Israel Finkelstein and others observe, this confirms a historical figure named David founded Jerusalem's ruling house.</p>
+              <p>However, the stele alone does not prove the full territorial extent or monumental splendor of the United Monarchy described in Samuel–Kings; debate between Finkelstein's Low Chronology and maximalist reconstructions (Dever, Garfinkel) continues over 10th-century BCE state scale.</p>`
+          },
+          summary: {
+            balanced: `<h4>Historical Synchronism: 2 Kings 8–9 &amp; Tel Dan</h4>
+              <ul>
+                <li><strong>Inscription:</strong> Old Aramaic victory stele (c. 850–800 BCE), black basalt, Tel Dan.</li>
+                <li><strong>Key Phrase:</strong> Lines 8–9 name "[king] of Israel" and "[king of the] House of David" (Joram of Israel &amp; Ahaziah of Judah).</li>
+                <li><strong>Parallel Monument:</strong> Moabite Mesha Stele (discovered 1868), same 9th-c. BCE script family and Northwest Semitic royal ideology.</li>
+              </ul>`,
+            apologetic: `<h4>Epigraphic Corroboration of Samuel–Kings</h4>
+              <ul>
+                <li><strong>Dynastic Reality:</strong> Confirms a 10th-c. BCE historical founder named David within ~150 years of his reign.</li>
+                <li><strong>Shared Witness:</strong> Both Aramean (Tel Dan) and Moabite (Mesha) stelae corroborate Israelite and Judahite monarchies.</li>
+              </ul>`,
+            critical: `<h4>What Tel Dan Proves—and Leaves Open</h4>
+              <ul>
+                <li><strong>Established:</strong> A historical David founded the Judahite dynasty prior to c. 840 BCE.</li>
+                <li><strong>Open Question:</strong> Archaeological scale of 10th-c. BCE Jerusalem, Megiddo, Hazor, and Gezer under High vs. Low Chronologies.</li>
+              </ul>`
+          },
+          search: {
+            balanced: `<h4>Semantic Match: Tel Dan &amp; Mesha Stelae</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.94):</strong> Biran (1993), COS 2.23, Old Aramaic <em>bytdwd</em>, Finkelstein &amp; Garfinkel commentary, and Mesha Stele comparison.</p>`,
+            apologetic: `<h4>Semantic Match: Davidic Historicity</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.95):</strong> Hostile Aramean victory boast, Hazael campaign, and collapse of minimalist myth theories.</p>`,
+            critical: `<h4>Semantic Match: Levantine Statecraft &amp; Chronology</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.90):</strong> West Semitic basalt monuments, Low Chronology debate (Silberman &amp; Finkelstein), and 2 Kings synchronism.</p>`
+          }
+        },
+        citations: [
+          { source: `Tel Dan Stele (COS 2.23, 1993)`, detail: `9th c. BCE Aramaic basalt, "House of David"` },
+          { source: `Mesha Stele (1868)`, detail: `Moabite parallel & possible BTDWD line 31` },
+          { source: `2 Kings 8:28–29; 9:14–27`, detail: `Hazael conflict with Joram & Ahaziah` }
+        ]
+      },
+      {
+        id: `shroud`,
+        label: `Shroud of Turin Forensics`,
+        topic: `Shroud of Turin: STURP Chemistry vs. 1988 Radiocarbon Debate`,
+        confidence: `CONTESTED · DUAL SCIENTIFIC TRACKS`,
+        systemPrompt: `You are the Apologia AI Assistant for Bible Truth Told With Wonder.
+GROUNDING: STURP (1978, 32 tape samples, Heller & Adler, Schwalbe & Rogers), 1988/1989 ¹⁴C tests (Zurich, Arizona, Oxford -> 1260-1390 CE), Di Lazzaro et al. (Entropy 2020), R.N. Rogers cotton/coating findings, MDPI Textiles (2025) review.
+TASK: Present both the unresolved image-formation physics and the statistical/pretreatment challenges to the 1988 radiocarbon result accurately without overclaiming.`,
+        responses: {
+          chat: {
+            balanced: `<h4>Two Distinct Scientific Questions</h4>
+              <p>Archaeometric literature divides the 4.4 × 1.1 m linen cloth into two separate inquiries: <strong>(1) Image Formation</strong> and <strong>(2) Chronological Age</strong>.</p>
+              <p><strong>1. STURP Findings (1978):</strong> Examining 32 adhesive-tape micro-samples via spectroscopy and X-ray fluorescence, STURP concluded the sepia image contains no artificial paints, pigments, or dyes. Instead, coloration resides exclusively in the outer <strong>200–600 nanometers</strong> (0.2 µm) of oxidized, dehydrated cellulose microfibrils, with genuine blood components deposited <em>before</em> the image formed. How that superficial oxidation occurred remains scientifically unexplained.</p>
+              <p><strong>2. The 1988 Radiocarbon Debate:</strong> Three AMS labs (Zurich, Arizona, Oxford) dated a corner strip to <strong>1260–1390 CE</strong> (14th century). Later statistical reviews (Di Lazzaro et al. 2020; Casabianca et al. 2019) noted inter-laboratory heterogeneity and differing cleaning pretreatments, while R.N. Rogers reported cotton fibers and surface coatings in the ¹⁴C corner absent from the main body. However, a 2025 <em>MDPI Textiles</em> review concludes current objections remain insufficient to overturn the 1988 ¹⁴C date without extracting fresh samples from the main cloth.</p>`,
+            apologetic: `<h4>Forensic Anomaly &amp; Limitations of the 1988 Sample</h4>
+              <p>STURP's 1981/1982 peer-reviewed findings demonstrated that the image is not a medieval painting—its 0.2 µm cellulose oxidation depth and anatomical trauma markers (scourging, crown of thorns, wrist/foot wounds, side puncture) defy known artistic replication.</p>
+              <p>Furthermore, statistical audits of raw 1988 data (Entropy 2020; Archaeometry 2019) highlight significant spatial gradients across the sub-samples and heterogeneous chemical pretreatments across Zurich, Arizona, and Oxford—alongside R.N. Rogers's observation of cotton contamination in the corner strip—warranting a new multi-site ¹⁴C campaign.</p>`,
+            critical: `<h4>Why 14th-Century Dating Remains the Baseline</h4>
+              <p>While STURP found no conventional pigment binders in their tested fibers (though McCrone disputed iron oxide traces), recent forensic blood-pattern analysis (Borrini &amp; Garlaschelli 2019) and anatomical critiques (Rodríguez 2025) question whether the blood flows and body proportions fit a wrapped corpse.</p>
+              <p>Crucially, the 2025 comprehensive review in <em>Textiles</em> (MDPI) confirms that despite statistical debates over the 1988 corner strip and Bella et al.'s (2015) critique of the invisible-mending hypothesis, no published evidence has overturned the medieval 14th-century radiocarbon result.</p>`
+          },
+          summary: {
+            balanced: `<h4>Archaeometric Dossier Summary</h4>
+              <ul>
+                <li><strong>Dimensions &amp; Trauma:</strong> 4.4 × 1.1 m linen; bloodstains predate body image; 1532 Chambéry fire scorch marks.</li>
+                <li><strong>STURP (1978):</strong> 0.2 µm (200–600 nm) cellulose oxidation/dehydration; no artistic pigments; mechanism unresolved.</li>
+                <li><strong>1988 ¹⁴C Result:</strong> 1260–1390 CE; challenged on heterogeneity/corner-cotton grounds, yet not overturned pending new sampling.</li>
+              </ul>`,
+            apologetic: `<h4>Key Forensic Indicators</h4>
+              <ul>
+                <li><strong>Superficiality:</strong> Coloration affects only primary cell walls (0.2 µm) without penetrating yarn cores.</li>
+                <li><strong>Sampling Critique:</strong> Rogers Table 2 notes cotton &amp; coating in Raes/¹⁴C strip vs. absence in main Shroud body.</li>
+              </ul>`,
+            critical: `<h4>Peer-Reviewed Consensus Boundaries</h4>
+              <ul>
+                <li><strong>Radiocarbon:</strong> 14th-century medieval origin stands until new multi-zone ¹⁴C tests are permitted.</li>
+                <li><strong>Methodological Limit:</strong> Scientific forensics operates strictly on natural physical hypotheses.</li>
+              </ul>`
+          },
+          search: {
+            balanced: `<h4>Semantic Match: Shroud of Turin Archaeometry</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.92):</strong> STURP 1978 spectroscopy, Entropy (2020) inter-lab variance, Rogers Table 2 cotton/coating data, and MDPI Textiles (2025) review.</p>`,
+            apologetic: `<h4>Semantic Match: Image Formation &amp; Pretreatment Critique</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.93):</strong> 0.2 µm polysaccharide dehydration, Heller &amp; Adler blood chemistry, and Di Lazzaro statistical audit.</p>`,
+            critical: `<h4>Semantic Match: Medieval Radiocarbon &amp; BPA Studies</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.91):</strong> 1988 Oxford/Zurich/Arizona dates, Bella et al. (2015), Borrini &amp; Garlaschelli (2019), and Rodríguez (2025).</p>`
+          }
+        },
+        citations: [
+          { source: `STURP (1978–1984)`, detail: `0.2 µm cellulose oxidation, pre-image bloodstains` },
+          { source: `Di Lazzaro et al. (Entropy 2020)`, detail: `Inter-lab cleaning & spatial gradient audit` },
+          { source: `MDPI Textiles (2025 Review)`, detail: `14th-c. ¹⁴C not overturned; new sampling needed` }
+        ]
+      },
+      {
+        id: `enoch`,
+        label: `Dead Sea Scrolls & Enoch AI`,
+        topic: `Enoch AI Paleography & Radiocarbon Redating of Dead Sea Scrolls`,
+        confidence: `95% PEER-REVIEWED (PLOS ONE 2025)`,
+        systemPrompt: `You are the Apologia AI Assistant for Bible Truth Told With Wonder.
+GROUNDING: Mladen Popović, Maruf A. Dhali, Lambert Schomaker et al. (PLOS One, June 2025, University of Groningen), BiNet + Bayesian ridge regression, 24 ¹⁴C samples, 135 unseen scrolls, 4Q114 (Daniel 8–11), 4Q2, 4Q27, 4Q30, Ecclesiastes, Samuel/Jeremiah.
+TASK: Explain how Enoch bridges the 5th-c. BCE to 2nd-c. CE paleographic gap and why 4Q114 (230–160 BCE) impacts debates over Daniel's composition.`,
+        responses: {
+          chat: {
+            balanced: `<h4>Bridging a 500-Year Paleographic Blind Spot</h4>
+              <p>Traditional Dead Sea Scrolls dating relied on subjective handwriting analysis (paleography), hampered by an almost complete lack of calendar-dated Aramaic/Hebrew manuscripts between the 4th century BCE and 1st century CE.</p>
+              <p>In June 2025 (<em>PLOS One</em>), a University of Groningen team led by Mladen Popović, Maruf Dhali, and Lambert Schomaker introduced <strong>Enoch</strong>—a Bayesian ridge regression model trained on geometric angular and allographic ink-trace vectors from <strong>24 AMS radiocarbon-dated scroll samples</strong>. Enoch achieves a Mean Absolute Error of just <strong>27.9 to 30.7 years</strong>.</p>
+              <h4>Older Dates &amp; The 4Q114 Daniel Implication</h4>
+              <p>Applied to 135 unseen scrolls (achieving 79% alignment with post-hoc paleographic review), Enoch and ¹⁴C consistently shifted dates <em>older</em> than traditional estimates—including 4Q2 (Genesis), 4Q27 (Numbers), 4Q30 (Deuteronomy), Samuel, Jeremiah, and Ecclesiastes. Most notably, <strong>4Q114 (Daniel 8–11)</strong> yielded a range of <strong>230–160 BCE</strong>, overlapping the Maccabean period (c. 165 BCE) traditionally assigned to Daniel's original composition.</p>`,
+            apologetic: `<h4>AI + Radiocarbon Challenge Late-Composition Theories</h4>
+              <p>If 4Q114—a <em>copied manuscript</em> of Daniel 8–11 already circulating at Qumran—dates as early as 230–160 BCE, critics face a severe compression problem: how could Daniel 8–11 be composed <em>ex eventu</em> around 165 BCE under Antiochus IV Epiphanes, copied multiple times, and already accepted as authoritative scripture within the same decade?</p>
+              <p>Similarly, shifting Ecclesiastes into the early 3rd century BCE and Samuel/Jeremiah fragments into the 4th century BCE confirms that key biblical texts circulated earlier than minimalist timelines assumed.</p>`,
+            critical: `<h4>Methodological Breakthrough with Interpretive Caution</h4>
+              <p>Enoch represents a major methodological leap by replacing circular paleographic assumptions with physical ¹⁴C anchors and quantifiable geometric features (79% post-hoc alignment on 135 scrolls).</p>
+              <p>Critical scholars note, however, that a 230–160 BCE statistical window for 4Q114 still encompasses 165–160 BCE at its younger boundary (consistent with an immediate post-Maccabean copy), and caution that training on only 24 ¹⁴C samples means future radiocarbon additions may refine individual confidence intervals.</p>`
+          },
+          summary: {
+            balanced: `<h4>Key Benchmarks: Groningen Enoch Study (2025)</h4>
+              <ul>
+                <li><strong>Training Anchor:</strong> 24 AMS ¹⁴C-dated Qumran scroll samples + Maresha ostracon (176 BCE).</li>
+                <li><strong>Accuracy:</strong> MAE of 27.9–30.7 years (~50-yr 2σ operational window).</li>
+                <li><strong>Key Redatings:</strong> ~1/3 of tested scrolls older than assumed; 4Q114 (Daniel 8–11) at 230–160 BCE; Samuel &amp; Jeremiah into 4th c. BCE; Ecclesiastes into early 3rd c. BCE.</li>
+              </ul>`,
+            apologetic: `<h4>Canonical &amp; Prophetic Implications</h4>
+              <ul>
+                <li><strong>4Q114 (Daniel 8–11):</strong> 230–160 BCE range narrows or closes the window for a 165 BCE <em>vaticinium ex eventu</em> authorship hypothesis.</li>
+                <li><strong>Torah &amp; Prophets:</strong> Earlier dates for Genesis (4Q2), Numbers (4Q27), Deuteronomy (4Q30), and Samuel/Jeremiah reinforce early textual stability.</li>
+              </ul>`,
+            critical: `<h4>Technical &amp; Chronological Caveats</h4>
+              <ul>
+                <li><strong>Overlap Exceptions:</strong> Scrolls 4Q201 and 11Q5 showed older traditional paleographic estimates overlapping ¹⁴C ranges.</li>
+                <li><strong>Probability Curves:</strong> Like OxCal, Enoch outputs curvilinear probability distributions rather than single-year certainties.</li>
+              </ul>`
+          },
+          search: {
+            balanced: `<h4>Semantic Match: Enoch AI &amp; Qumran Dating</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.96):</strong> Popović et al. (PLOS One 2025), Bayesian ridge regression MAE 27.9–30.7 yrs, 135 unseen scrolls, and 4Q114 Daniel 230–160 BCE.</p>`,
+            apologetic: `<h4>Semantic Match: Early Biblical Scroll Dates</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.94):</strong> 4Q114 Antiochus IV debate, Ecclesiastes 3rd c. BCE, Samuel/Jeremiah 4th c. BCE.</p>`,
+            critical: `<h4>Semantic Match: Paleographic Methodology</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.92):</strong> BiNet binarized ink-trace analysis, OxCal calibration, and 79% post-hoc paleographic alignment.</p>`
+          }
+        },
+        citations: [
+          { source: `Popović et al. (PLOS One 2025)`, detail: `Enoch AI + 24 AMS ¹⁴C samples, MAE 27.9–30.7 yrs` },
+          { source: `4Q114 (Daniel 8–11)`, detail: `230–160 BCE prediction challenging 165 BCE date` },
+          { source: `Zenodo Qumran Dataset`, detail: `135 unseen manuscripts evaluated (79% alignment)` }
+        ]
+      },
+      {
+        id: `airburst`,
+        label: `Mount Ebal & Airburst Debates`,
+        topic: `Contested Horizons: Mount Ebal Lead Object & Tall el-Hammam Airburst`,
+        confidence: `HIGHLY CONTESTED · PEER-REVIEW DISPUTES`,
+        systemPrompt: `You are the Apologia AI Assistant for Bible Truth Told With Wonder.
+GROUNDING: Scott Stripling, Pieter van der Veen & Gershon Galil (Mount Ebal CT scans) vs. Aren Maeir, Christopher Rollston, Amihai Mazar & Naama Yahalom-Mack (fishing-net sinker critique); LeCompte/Silvia/Bunch/Kletetschka (Tall el-Hammam super-Tunguska airburst c. 1650 BCE) vs. Jaret & Harris (2022) and Mark Boslough.
+TASK: Present both the claims and the rigorous peer-reviewed rebuttals objectively.`,
+        responses: {
+          chat: {
+            balanced: `<h4>Two Active Scientific Controversies in Levantine Archaeology</h4>
+              <p><strong>1. The Mount Ebal Folded Lead Object:</strong> Wet-sifted from Adam Zertal's dump pile by Scott Stripling's team and scanned via Czech Academy CT tomography, epigraphers van der Veen and Galil read a 40-letter Proto-Alphabetic curse inscription invoking <em>YHW</em>. In response, prominent Israeli archaeologists (Aren Maeir, Christopher Rollston, Amihai Mazar, and Naama Yahalom-Mack) published a three-part rebuttal arguing the object is an unfolded <strong>fishing-net sinker</strong> with natural creases misread via pareidolia.</p>
+              <p><strong>2. Tall el-Hammam (c. 1650 BCE):</strong> Silvia, LeCompte, Bunch, and Kletetschka propose a Type-II "touchdown" super-Tunguska cosmic airburst (>2000°C metallic droplets, shocked quartz, 4 wt% Dead Sea brine salt) destroyed the Middle Bronze Age city—linking it to Sodom traditions. Conversely, impact mineralogists S.J. Jaret &amp; R.S. Harris (2022) and physicist Mark Boslough argue the site lacks diagnostic shock metamorphism and criticize data handling and airburst physics.</p>`,
+            apologetic: `<h4>Why Researchers Continue Investigating Both Sites</h4>
+              <p>At Mount Ebal, Stripling's team emphasizes that fine-pointed styluses were recovered alongside the folded lead object and that multi-slice tomographic scans published in <em>Heritage Science</em> merit further peer-reviewed analysis of the exterior text.</p>
+              <p>At Tall el-Hammam, hydrocode simulations (Autodyn-2D, Silvia et al. 2024) and new Tunguska plasma-physics comparisons (Kletetschka 2025) seek to explain how low-altitude touchdown airbursts generate >1700°C–2000°C localized melting, SW-to-NE directional debris, and multi-century regional abandonment without forming a classic impact crater.</p>`,
+            critical: `<h4>Why Mainstream Impact &amp; Epigraphic Specialists Reject Both Claims</h4>
+              <p>For Mount Ebal, Rollston and Maeir demonstrated that high-resolution CT slices show no unambiguous alphabetic incisions, while Mazar showed identical folded lead objects functioned routinely as fishing-net sinkers across the Levant.</p>
+              <p>For Tall el-Hammam, Jaret &amp; Harris (2022, <em>Scientific Reports</em>) found no mineralogic or geochemical evidence of true extraterrestrial impact (no unequivocal planar deformation features in quartz), and Boslough (2025) documented statistical, photographic, and physical errors analogous to Younger Dryas Impact Hypothesis critiques.</p>`
+          },
+          summary: {
+            balanced: `<h4>Debate Matrix: Claims vs. Counter-Evidence</h4>
+              <ul>
+                <li><strong>Mount Ebal (Zertal/Stripling):</strong> Claimed YHW Proto-Alphabetic curse tablet (Josh 8:30) vs. Mazar/Maeir/Rollston fishing-net sinker &amp; pareidolia rebuttal.</li>
+                <li><strong>Tall el-Hammam (c. 1650 BCE):</strong> Claimed super-Tunguska airburst (~1.5 m ash, 4 wt% salt, >2000°C droplets) vs. Jaret &amp; Harris (2022) absence of diagnostic shock metamorphism.</li>
+              </ul>`,
+            apologetic: `<h4>Active Research Frontiers</h4>
+              <ul>
+                <li><strong>Wet Sifting &amp; CT Tomography:</strong> Demonstrated value of re-examining legacy excavation dumps with non-destructive imaging.</li>
+                <li><strong>Touchdown Airburst Modeling:</strong> Autodyn-2D simulations model craterless surface melting.</li>
+              </ul>`,
+            critical: `<h4>Methodological Red Flags Highlighted by Critics</h4>
+              <ul>
+                <li><strong>Non-Diagnostic Features:</strong> Presence of melted pottery or cracks does not establish cosmic impact or epigraphy without diagnostic proof.</li>
+                <li><strong>Scholarly Caution:</strong> Both cases illustrate why extraordinary biblical correlations require independent replication before acceptance.</li>
+              </ul>`
+          },
+          search: {
+            balanced: `<h4>Semantic Match: Contested Archaeological Claims</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.90):</strong> Stripling/Galil CT scans, Maeir/Rollston/Mazar sinker papers, LeCompte/Silvia airburst, and Jaret &amp; Harris (2022) refutation.</p>`,
+            apologetic: `<h4>Semantic Match: Airburst Physics &amp; Wet Sifting</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.91):</strong> Autodyn-2D touchdown airburst, Kletetschka (2025), and Mount Ebal altar excavations.</p>`,
+            critical: `<h4>Semantic Match: Peer-Review Rebuttals</h4>
+              <p><strong>Matched Chunks (Cosine ≥ 0.93):</strong> Jaret &amp; Harris (2022), Boslough misinformation case studies, and Rollston epigraphic critique.</p>`
+          }
+        },
+        citations: [
+          { source: `Maeir, Rollston, Mazar (2023)`, detail: `Rebuttal identifying Mount Ebal lead as net sinker` },
+          { source: `Silvia & LeCompte (2024/2025)`, detail: `Tall el-Hammam super-Tunguska airburst model` },
+          { source: `Jaret & Harris (Sci. Rep. 2022)`, detail: `No mineralogic/geochemical impact evidence` }
+        ]
+      }
+    ];
+
+    const ARTIFACTS = [
+      {
+        id: `ketef-hinnom`,
+        name: `Ketef Hinnom Scrolls I & II`,
+        date: `c. 600 BCE`,
+        sortYear: -600,
+        provenance: `Hinnom Valley, Jerusalem`,
+        category: `manuscripts`,
+        status: `consensus`,
+        statusLabel: `Consensus`,
+        material: `Incised silver plaques (KH I: 97×29 mm; KH II: 39×11 mm)`,
+        script: `Paleo-Hebrew script`,
+        method: `3-year conservation unrolling + 2004 microscopic multi-spectral imaging (Barkay, Lundberg, Vaughn, Zuckerman)`,
+        biblical: `Numbers 6:24–26 (Priestly Blessing); Deuteronomy 7:9; Nehemiah 1:5; Daniel 9:4`,
+        summary: `Discovered in 1979 by Gabriel Barkay in a First Temple burial repository. Represents the oldest surviving physical witness to a biblical text—predating the Dead Sea Scrolls by roughly 400 years—and preserves the earliest extra-biblical Jerusalem attestation of YHWH.`,
+        debate: `Early skepticism suggesting a post-exilic date was largely resolved after the 2004 high-resolution imaging study; P. Kyle McCarter Jr. affirmed the late 7th–early 6th c. BCE paleography. Some textual critics note minor liturgical abbreviation in KH II compared to the later Masoretic Text.`
+      },
+      {
+        id: `tel-dan`,
+        name: `Tel Dan Stele`,
+        date: `c. 850–800 BCE`,
+        sortYear: -840,
+        provenance: `Tel Dan, Northern Israel`,
+        category: `epigraphy`,
+        status: `consensus`,
+        statusLabel: `Consensus`,
+        material: `Black basalt victory stele (3 fragments; main fragment 32×22 cm)`,
+        script: `Old Aramaic`,
+        method: `Stratigraphic excavation (Avraham Biran, 1993–1994) & West Semitic epigraphy (COS 2.23)`,
+        biblical: `2 Samuel 5; 2 Kings 8–9 ("House of David", Joram, Ahaziah, Hazael)`,
+        summary: `Commissioned by an Aramean monarch (likely Hazael of Aram-Damascus) boasting victory over the "king of Israel" and the king of the "House of David" (bytdwd). Provided the first indisputable extra-biblical mention of David's dynasty.`,
+        debate: `While a tiny minority initially disputed word division, mainstream scholarship (including Israel Finkelstein and Yosef Garfinkel) accepts bytdwd as "House of David." Ongoing debate centers on the territorial scale of David's 10th-c. BCE kingdom (High vs. Low Chronology).`
+      },
+      {
+        id: `nabonidus-cylinders`,
+        name: `Nabonidus Cylinders (Ur)`,
+        date: `c. 550 BCE`,
+        sortYear: -550,
+        provenance: `Ur, Mesopotamia (British Museum / Pergamon)`,
+        category: `exilic`,
+        status: `consensus`,
+        statusLabel: `Consensus`,
+        material: `Baked clay foundation cylinders`,
+        script: `Akkadian cuneiform`,
+        method: `1854 excavation (J.E. Taylor) & Assyriological decipherment (COS 2.120)`,
+        biblical: `Daniel 5:1–31 (Belshazzar as co-regent; Daniel offered 3rd place)`,
+        summary: `Records King Nabonidus's restoration of the ziggurat at Ur and includes a prayer for "Belshazzar, my eldest son." Ended centuries of skepticism that Daniel 5 invented Belshazzar, proving his co-regency in Babylon while Nabonidus resided at Tema.`,
+        debate: `Universally accepted as historical confirmation of Belshazzar's existence and regency. Critical scholars note cuneiform titles call Belshazzar "crown prince" rather than full "king," whereas Daniel uses royal terminology for his functional rule in Babylon.`
+      },
+      {
+        id: `dss-enoch`,
+        name: `Dead Sea Scrolls (Enoch AI Cohort)`,
+        date: `4th c. BCE – 1st c. CE`,
+        sortYear: -200,
+        provenance: `Qumran Caves 1–11, Dead Sea`,
+        category: `manuscripts`,
+        status: `debated`,
+        statusLabel: `Active Debate`,
+        material: `Parchment, papyrus, and copper (~980 manuscripts; 230 biblical)`,
+        script: `Aramaic, Square Hebrew, Paleo-Hebrew, Greek`,
+        method: `24 AMS ¹⁴C samples + BiNet Bayesian ridge regression (Enoch AI, Popović et al. PLOS One 2025)`,
+        biblical: `Every Tanakh book except Esther; key redatings in 4Q114 (Dan 8–11), 4Q2, 4Q27, 4Q30, Ecclesiastes`,
+        summary: `Enoch AI reduced dating uncertainty to MAE 27.9–30.7 years across 135 previously undated scrolls (79% paleographic alignment). Roughly one-third of dated fragments proved older than traditional estimates—placing 4Q114 (Daniel 8–11) at 230–160 BCE and Ecclesiastes into the early 3rd c. BCE.`,
+        debate: `Researchers note two biblical fragments overlap traditional presumed authorship horizons, sparking intense discussion over whether 4Q114 challenges a c. 165 BCE composition date for Daniel or reflects rapid copying right after 165 BCE.`
+      },
+      {
+        id: `nabonidus-chronicle`,
+        name: `Nabonidus Chronicle (ABC 7)`,
+        date: `c. 539–400 BCE`,
+        sortYear: -539,
+        provenance: `Babylon, Mesopotamia (British Museum)`,
+        category: `exilic`,
+        status: `consensus`,
+        statusLabel: `Consensus`,
+        material: `Cuneiform clay chronicle tablet`,
+        script: `Neo-Babylonian Akkadian`,
+        method: `Assyriological tablet collation & historical synchronization`,
+        biblical: `Daniel 5:30–31; 6:1–28 (Fall of Babylon & Darius the Mede problem)`,
+        summary: `Details Cyrus's 550 BCE capture of Median king Astyages and the bloodless entry of Ugbaru (governor of Gutium) into Babylon on Oct 12, 539 BCE, followed 16 days later by Cyrus, who appointed Gubaru as governor.`,
+        debate: `Central primary source in the Darius the Mede debate. Used by Whitcomb and Shea to identify Darius with Gubaru/Ugbaru, while critical scholars and Cyaxares II proponents (Anderson) note chronological friction with Gubaru's tenure and Ugbaru's rapid death.`
+      },
+      {
+        id: `cyrus-cylinder`,
+        name: `Cyrus Cylinder`,
+        date: `c. 539–530 BCE`,
+        sortYear: -539,
+        provenance: `Babylon (British Museum)`,
+        category: `exilic`,
+        status: `consensus`,
+        statusLabel: `Consensus`,
+        material: `Baked clay barrel cylinder`,
+        script: `Akkadian cuneiform`,
+        method: `1879 Hormuzd Rassam excavation at Esagila, Babylon (COS 1.137)`,
+        biblical: `2 Chronicles 36:22–23; Ezra 1:1–4 (Repatriation & temple restoration)`,
+        summary: `Records Cyrus the Great's conquest of Babylon and his imperial policy permitting deported peoples to return to their ancestral homelands and rebuild sanctuaries—corroborating the administrative plausibility of the biblical Edict of Cyrus.`,
+        debate: `Broad consensus confirms Cyrus's repatriation policy. Historians clarify that the cylinder addresses Mesopotamian cults (Marduk) specifically, demonstrating a general Persian imperial policy rather than naming Judah directly.`
+      },
+      {
+        id: `mesha-stele`,
+        name: `Mesha Stele (Moabite Stone)`,
+        date: `c. 840 BCE`,
+        sortYear: -840,
+        provenance: `Dhiban (Dibon), Jordan (Louvre)`,
+        category: `epigraphy`,
+        status: `consensus`,
+        statusLabel: `Consensus`,
+        material: `Black basalt monument (~1 m high)`,
+        script: `Moabite (Northwest Semitic)`,
+        method: `1868 discovery, squeeze restoration, & Lemaire epigraphic re-reading`,
+        biblical: `2 Kings 3 (Mesha of Moab, Omri, King of Israel, Chemosh, YHWH)`,
+        summary: `Longest monumental Iron Age inscription in the Levant. Moabite king Mesha boasts of throwing off Israelite subjugation by the House of Omri and names Israel's deity YHWH; epigrapher André Lemaire restored "House of David" in line 31.`,
+        debate: `Core synchronism with Omride Israel and Mesha is universally accepted; Lemaire's line-31 "House of David" restoration remains plausible but slightly more debated than the intact Tel Dan inscription.`
+      },
+      {
+        id: `merneptah-stele`,
+        name: `Merneptah Stele`,
+        date: `c. 1209–1205 BCE`,
+        sortYear: -1208,
+        provenance: `Thebes, Egypt (Egyptian Museum, Cairo)`,
+        category: `epigraphy`,
+        status: `consensus`,
+        statusLabel: `Consensus`,
+        material: `Black granite funerary/victory stele`,
+        script: `Egyptian Hieroglyphs`,
+        method: `1896 Flinders Petrie excavation & determinative glyph analysis`,
+        biblical: `Joshua / Judges horizon (Earliest extra-biblical "Israel")`,
+        summary: `Pharaoh Merneptah's Libyan campaign stele concludes with a Canaanite victory hymn stating "Israel is laid waste, his seed is not"—marked with the Egyptian determinative for a people/ethnic group rather than a fortified city-state.`,
+        debate: `Broadly accepted as the earliest certain extra-biblical reference to Israel in Canaan (c. 1208 BCE). Ongoing debate examines whether earlier Berlin pedestal fragments could push the name back even further.`
+      },
+      {
+        id: `shroud-of-turin`,
+        name: `Shroud of Turin`,
+        date: `1260–1390 CE (¹⁴C) / Contested`,
+        sortYear: 1325,
+        provenance: `Cathedral of St. John the Baptist, Turin`,
+        category: `contested`,
+        status: `unresolved`,
+        statusLabel: `Unresolved`,
+        material: `Herringbone twill linen (4.4 × 1.1 m) with 1532 fire scorch marks`,
+        script: `Forensic textile imprint (non-epigraphic)`,
+        method: `1978 STURP (32 tape samples, XRF, UV-vis); 1988 AMS ¹⁴C; Entropy (2020) & MDPI Textiles (2025) audits`,
+        biblical: `Gospel Passion accounts (scourging, thorns, wrist/foot wounds, side puncture)`,
+        summary: `STURP established the sepia body image is restricted to the top 0.2 µm (200–600 nm) of oxidized cellulose microfibrils without artificial paints or pigments, and that blood components were deposited prior to image formation. Image formation remains scientifically unexplained.`,
+        debate: `The 1988 AMS ¹⁴C tests dated a corner sample to 1260–1390 CE. Statistical audits (Di Lazzaro 2020) and Rogers's identification of cotton/coating in the corner strip challenge representativeness, yet a 2025 review concludes current evidence does not overturn the ¹⁴C date without new sampling.`
+      },
+      {
+        id: `mt-ebal`,
+        name: `Mount Ebal Folded Lead Object`,
+        date: `Late Bronze / Iron I (Contested)`,
+        sortYear: -1200,
+        provenance: `Mount Ebal (Zertal dump pile)`,
+        category: `contested`,
+        status: `unresolved`,
+        statusLabel: `Disputed`,
+        material: `Folded lead strip (~2 × 2 cm)`,
+        script: `Disputed Proto-Alphabetic vs. natural creases`,
+        method: `Wet-sifting (Stripling) + Czech Academy high-res CT tomography + lead isotope analysis`,
+        biblical: `Joshua 8:30–35; Deuteronomy 27 (Altar & Covenant Curses on Mount Ebal)`,
+        summary: `Recovered during wet-sifting of Adam Zertal's 1980s dump pile. Stripling, van der Veen, and Galil (Heritage Science) interpreted CT-revealed interior incisions as a 40-letter curse formula containing "YHW."`,
+        debate: `Strongly contested in 2023 peer-reviewed rebuttals: Maeir & Rollston found no legible script in published CT scans (attributing readings to pareidolia), while Amihai Mazar identified the artifact as a common folded fishing-net sinker.`
+      },
+      {
+        id: `tall-el-hammam`,
+        name: `Tall el-Hammam Destruction Layer`,
+        date: `c. 1650 BCE (3600 cal BP)`,
+        sortYear: -1650,
+        provenance: `Lower Jordan Valley, Jordan`,
+        category: `contested`,
+        status: `unresolved`,
+        statusLabel: `Disputed`,
+        material: `~1.5 m ash/charcoal stratum, vesicular meltglass, ~4 wt% salt`,
+        script: `Archaeometric & geophysical proxies`,
+        method: `SEM/TEM/EBSD, Autodyn-2D hydrocode simulation (Silvia 2024) vs. mineralogical audit (Jaret & Harris 2022)`,
+        biblical: `Genesis 19 (Suggested oral tradition parallel for Sodom)`,
+        summary: `Bunch, LeCompte, Silvia, and Kletetschka propose a Type-II touchdown super-Tunguska airburst leveled >12 m of the palace, vaporized Dead Sea brines (~4 wt% soil salt), and melted mudbrick/zircon at >2000°C, causing a 300–600 yr regional abandonment.`,
+        debate: `Jaret & Harris (2022) found no mineralogic or geochemical evidence of cosmic impact (no unequivocal shock-metamorphic PDFs in quartz), and Mark Boslough (2025) critiqued data integrity, photographic issues, and airburst physics.`
+      },
+      {
+        id: `jerusalem-assyrian-bulla`,
+        name: `Yedayah Bulla & Assyrian Tribute Fragment`,
+        date: `8th–6th c. BCE`,
+        sortYear: -620,
+        provenance: `Temple Mount Sifting / SW Wall, Jerusalem`,
+        category: `epigraphy`,
+        status: `consensus`,
+        statusLabel: `Consensus`,
+        material: `Clay bulla + 2.5 cm Tigris-clay cuneiform tablet fragment`,
+        script: `Paleo-Hebrew & Neo-Assyrian cuneiform`,
+        method: `Wet-sifting, paleography, & petrographic clay provenance analysis`,
+        biblical: `2 Kings 22:12–14 (Asaiah under Josiah); 2 Kings 18 / 2 Chr 33 (Assyrian vassalage)`,
+        summary: `The bulla reads "Belonging to Yed[aʿ]yah (son of) Asayahu," matching King Josiah's official Asaiah. Nearby, a cuneiform fragment made from Tigris River clay demands overdue tribute "by the first of Av" under military threat.`,
+        debate: `Petrographic confirmation of Mesopotamian clay establishes authenticity beyond doubt, offering direct physical testimony to Judah's First Temple bureaucracy and Neo-Assyrian vassal pressure.`
+      },
+      {
+        id: `kurkh-sennacherib`,
+        name: `Kurkh Monolith, Black Obelisk & Sennacherib Annals`,
+        date: `853–690 BCE`,
+        sortYear: -701,
+        provenance: `Neo-Assyrian Empire (British Museum / Chicago / Israel Museum)`,
+        category: `epigraphy`,
+        status: `consensus`,
+        statusLabel: `Consensus`,
+        material: `Limestone stelae & hexagonal clay prisms (Taylor/Chicago Prisms)`,
+        script: `Assyrian cuneiform`,
+        method: `19th-c. Mesopotamian excavations & imperial annal collation`,
+        biblical: `1 Kings 16–22 (Ahab); 2 Kings 9–10 (Jehu); 2 Kings 18–19 / Isa 36–37 (Hezekiah)`,
+        summary: `Three cornerstone Assyrian royal records naming Israelite and Judahite kings: Shalmaneser III's Kurkh Monolith cites "Ahab the Israelite" (853 BCE); the Black Obelisk depicts Jehu paying tribute (825 BCE); Sennacherib's Annals record trapping Hezekiah "like a caged bird" in Jerusalem (701 BCE).`,
+        debate: `Foundational synchronisms anchoring Iron Age biblical chronology. Noticeably, Sennacherib claims tribute from Hezekiah without claiming to have captured Jerusalem—harmonizing with the biblical outcome.`
+      },
+      {
+        id: `elephantine-babylonian`,
+        name: `Babylonian Chronicle (597 BCE) & Elephantine Papyri`,
+        date: `597 BCE & 5th c. BCE`,
+        sortYear: -597,
+        provenance: `Babylon (BM 21946) & Elephantine Island, Egypt`,
+        category: `exilic`,
+        status: `consensus`,
+        statusLabel: `Consensus`,
+        material: `Clay cuneiform tablet & Aramaic papyrus archive`,
+        script: `Akkadian cuneiform & Imperial Aramaic`,
+        method: `British Museum collation & papyrological paleography`,
+        biblical: `2 Kings 24:10–17 (597 BCE deportation); Nehemiah 2:10; 12:22 (Sanballat & Johanan)`,
+        summary: `BM 21946 ("Jerusalem Chronicle") confirms Nebuchadnezzar's siege and capture of Jerusalem in Adar 597 BCE and deportation of Jehoiachin. Fifth-century Elephantine Papyri document a Jewish diaspora garrison with a YHWH temple writing to Sanballat's sons and High Priest Johanan.`,
+        debate: `Universally accepted primary records validating both the exact month/year of the 597 BCE Babylonian capture and the historical figures of the Book of Nehemiah.`
+      }
+    ];
+
+    const DARIUS_MODELS = [
+      {
+        name: `1. Cyaxares II (Co-Regency Model)`,
+        featured: true,
+        scholars: `Steven D. Anderson (2014), Kirk MacGregor, Paul J. Tanner, Flavius Josephus, St. Jerome`,
+        sources: `Xenophon's Cyropaedia, Behistun Inscription, Harran Stele, Aeschylus's Persians`,
+        alignment: `Fits Dan 5:31 (age 62, "received"), Dan 9:1 ("son of Ahasuerus [Astyages]"), and Dan 6:28 transition to Cyrus after Cyaxares's death c. 537 BCE.`,
+        objection: `Herodotus & Nabonidus Chronicle omit Cyaxares II; Babylonian contract texts date directly to Cyrus (Anderson notes contract texts similarly omitted Belshazzar).`
+      },
+      {
+        name: `2. Ugbaru / Gubaru (Governor Model)`,
+        featured: false,
+        scholars: `John C. Whitcomb (1959), William H. Shea`,
+        sources: `Nabonidus Chronicle (ABC 7), Babylonian contract texts`,
+        alignment: `Fits Dan 6:1 (Gubaru appointed sub-governors) and Dan 9:1 passive hōmlak ("made king" by a higher authority, Cyrus).`,
+        objection: `Chronicle says Ugbaru died 3 weeks after Babylon's fall; Whitcomb's Gubaru isn't attested as governor until Cyrus Year 4, and cuneiform never calls him "king."`
+      },
+      {
+        name: `3. Cyrus the Great (Dual-Title Model)`,
+        featured: false,
+        scholars: `D.J. Wiseman (1965) & late 20th-c. evangelicals`,
+        sources: `Herodotus, Nabonidus Chronicle, Daniel 6:28`,
+        alignment: `Translates Dan 6:28 as "Darius, that is, Cyrus the Persian"; Cyrus held Median descent via mother Mandane and undeniably held the royal title.`,
+        objection: `Dan 9:1 calls Darius "son of Ahasuerus" (Cyrus's father was Cambyses I) and Dan 11:1 separates Darius the Mede chronologically from Cyrus.`
+      },
+      {
+        name: `4. Cambyses II (Son of Cyrus)`,
+        featured: false,
+        scholars: `Charles Boutflower`,
+        sources: `Cuneiform texts naming Cambyses co-regent in Year 1`,
+        alignment: `Held royal title "King of Babylon" alongside Cyrus immediately after 539 BCE.`,
+        objection: `Cambyses was a young Persian prince, contradicting Dan 5:31's age 62 and Median lineage.`
+      },
+      {
+        name: `5. Astyages (Maternal Grandfather)`,
+        featured: false,
+        scholars: `John Lightfoot, Westcott, Alfrink, Bel & the Dragon`,
+        sources: `Herodotus (Cyrus spared Astyages)`,
+        alignment: `Hypothesizes Cyrus restored deposed Median king Astyages as throne-named "Darius" tutor to Cambyses.`,
+        objection: `No extra-biblical evidence Astyages ever ruled Babylon or received the throne name Darius.`
+      },
+      {
+        name: `6. Historical, Uncertain Identity`,
+        featured: false,
+        scholars: `Cautious evangelical & historical commentators`,
+        sources: `Precedent of Belshazzar prior to 1854`,
+        alignment: `Affirms Daniel's historical reliability while withholding identification until new cuneiform texts emerge.`,
+        objection: `Leaves apparent tension with surviving Babylonian contract tablet series unexplained in the interim.`
+      },
+      {
+        name: `7. Literary / Composite Figure`,
+        featured: false,
+        scholars: `S.R. Driver, H.H. Rowley (1935), Lester Grabbe`,
+        sources: `Standard critical consensus since late 19th c.`,
+        alignment: `Treats Darius the Mede as a theological or literary conflation of Darius I Hystaspes with Median-empire schema.`,
+        objection: `Dismisses Xenophon, Aeschylus, and the Harran Stele's evidence for post-550 BCE Median royal continuity.`
+      }
+    ];
+
+    const ENOCH_DATA = [
+      { label: `4Q114 (Daniel 8–11)`, trad: -145, enoch: -195, rangeEnoch: `230–160 BCE` },
+      { label: `4Q2 (Genesis)`, trad: -50, enoch: -135, rangeEnoch: `2nd c. BCE` },
+      { label: `4Q27 (Numbers)`, trad: -30, enoch: -115, rangeEnoch: `Late 2nd c. BCE` },
+      { label: `4Q30 (Deuteronomy)`, trad: -25, enoch: -110, rangeEnoch: `Late 2nd c. BCE` },
+      { label: `Ecclesiastes (4QQoh)`, trad: -165, enoch: -245, rangeEnoch: `Early 3rd c. BCE` },
+      { label: `Samuel / Jeremiah`, trad: -225, enoch: -330, rangeEnoch: `4th c. BCE` },
+      { label: `4Q201 (Enoch)`, trad: -200, enoch: -185, rangeEnoch: `Overlapping ¹⁴C` }
+    ];
+
+    const SCHEMA_ENTITIES = {
+      artifacts: {
+        name: `artifacts`,
+        firestorePath: `/artifacts/{artifactId}`,
+        sqlTable: `CREATE TABLE artifacts (id TEXT PRIMARY KEY, title TEXT NOT NULL, date_label TEXT, sort_year INT, provenance TEXT, consensus_status consensus_enum, metadata JSONB);`,
+        graphqlType: `type Artifact @table { id: String! @col(name: "id") title: String! dateLabel: String! provenance: String! consensusStatus: String! }`,
+        fields: [
+          { name: `id`, type: `string (PK)`, desc: `Slug identifier (e.g., ketef-hinnom)` },
+          { name: `title`, type: `string`, desc: `Artifact or inscription name` },
+          { name: `date_label / sort_year`, type: `string / int`, desc: `Human epoch and sortable BCE/CE integer` },
+          { name: `methodology`, type: `string`, desc: `Imaging, ¹⁴C, SEM/TEM, or CT protocol` },
+          { name: `consensus_status`, type: `enum`, desc: `consensus | debated | unresolved` }
+        ],
+        sampleJson: `{
+  "id": "ketef-hinnom",
+  "title": "Ketef Hinnom Scrolls I & II",
+  "date_label": "c. 600 BCE",
+  "provenance": "Hinnom Valley, Jerusalem",
+  "consensus_status": "consensus",
+  "script": "Paleo-Hebrew",
+  "dimensions_mm": { "kh1": [97, 29], "kh2": [39, 11] }
+}`
+      },
+      scripture_synchronisms: {
+        name: `synchronisms`,
+        firestorePath: `/artifacts/{artifactId}/synchronisms/{syncId}`,
+        sqlTable: `CREATE TABLE synchronisms (id UUID PRIMARY KEY, artifact_id TEXT REFERENCES artifacts(id), book TEXT, chapter INT, verses TEXT, corroboration_type TEXT);`,
+        graphqlType: `type Synchronism @table { id: UUID! artifact: Artifact! book: String! chapter: Int! verses: String! }`,
+        fields: [
+          { name: `id`, type: `uuid (PK)`, desc: `Unique synchronism link` },
+          { name: `artifact_id`, type: `string (FK)`, desc: `References artifacts.id` },
+          { name: `book / chapter / verses`, type: `string / int`, desc: `Canonical reference (e.g., Numbers 6:24-26)` },
+          { name: `corroboration_type`, type: `enum`, desc: `direct_text | royal_name | historical_setting` }
+        ],
+        sampleJson: `{
+  "id": "sync-num-6-24",
+  "artifact_id": "ketef-hinnom",
+  "book": "Numbers",
+  "chapter": 6,
+  "verses": "24-26",
+  "corroboration_type": "direct_text"
+}`
+      },
+      darius_models: {
+        name: `darius_models`,
+        firestorePath: `/darius_models/{candidateId}`,
+        sqlTable: `CREATE TABLE darius_models (candidate_id TEXT PRIMARY KEY, model_name TEXT, scholars TEXT[], ancient_sources TEXT[], daniel_fit TEXT, objections TEXT);`,
+        graphqlType: `type DariusModel @table { candidateId: String! modelName: String! scholars: [String!]! danielFit: String! objections: String! }`,
+        fields: [
+          { name: `candidate_id`, type: `string (PK)`, desc: `e.g., cyaxares-ii, ugbaru-gubaru` },
+          { name: `scholars`, type: `array<string>`, desc: `Proponents (Anderson, Whitcomb, Wiseman)` },
+          { name: `ancient_sources`, type: `array<string>`, desc: `Nabonidus Chronicle, Cyropaedia, Behistun` },
+          { name: `objections`, type: `string`, desc: `Primary historiographical challenge` }
+        ],
+        sampleJson: `{
+  "candidate_id": "cyaxares-ii",
+  "model_name": "Cyaxares II (Co-Regency Model)",
+  "scholars": ["Steven D. Anderson", "Paul J. Tanner", "Josephus"],
+  "ancient_sources": ["Xenophon Cyropaedia", "Behistun", "Harran Stele"],
+  "daniel_fit": "Dan 5:31 age 62; Dan 9:1 son of Astyages"
+}`
+      },
+      manuscript_datings: {
+        name: `manuscript_datings`,
+        firestorePath: `/manuscript_datings/{siglum}`,
+        sqlTable: `CREATE TABLE manuscript_datings (siglum TEXT PRIMARY KEY, artifact_id TEXT REFERENCES artifacts(id), trad_midpoint_bce INT, enoch_midpoint_bce INT, mae_years FLOAT, c14_range TEXT);`,
+        graphqlType: `type ManuscriptDating @table { siglum: String! tradMidpointBce: Int! enochMidpointBce: Int! maeYears: Float! c14Range: String! }`,
+        fields: [
+          { name: `siglum`, type: `string (PK)`, desc: `Qumran siglum (e.g., 4Q114)` },
+          { name: `trad_midpoint_bce`, type: `int`, desc: `Traditional paleographic midpoint` },
+          { name: `enoch_midpoint_bce`, type: `int`, desc: `Enoch AI + ¹⁴C prediction midpoint` },
+          { name: `mae_years`, type: `float`, desc: `Model Mean Absolute Error (27.9–30.7)` }
+        ],
+        sampleJson: `{
+  "siglum": "4Q114",
+  "biblical_book": "Daniel 8-11",
+  "trad_midpoint_bce": -145,
+  "enoch_midpoint_bce": -195,
+  "c14_enoch_window": "230-160 BCE",
+  "mae_years": 28.4
+}`
+      },
+      apologia_chunks: {
+        name: `apologia_chunks`,
+        firestorePath: `/apologia_chunks/{chunkId}`,
+        sqlTable: `CREATE TABLE apologia_chunks (chunk_id TEXT PRIMARY KEY, source_num INT CHECK (source_num BETWEEN 1 AND 49), topic TEXT, content TEXT, embedding VECTOR(768));`,
+        graphqlType: `type ApologiaChunk @table { chunkId: String! sourceNum: Int! topic: String! content: String! embedding: Vector! }`,
+        fields: [
+          { name: `chunk_id`, type: `string (PK)`, desc: `Chunk identifier for RAG retrieval` },
+          { name: `source_num`, type: `int`, desc: `Notebook source index (1–49)` },
+          { name: `embedding`, type: `Vector(768)`, desc: `Gemini text-embedding-004 vector with COSINE index` },
+          { name: `hermeneutic_tag`, type: `string`, desc: `epigraphic | scientific | theological` }
+        ],
+        sampleJson: `{
+  "chunk_id": "src-04-chunk-12",
+  "source_num": 4,
+  "topic": "Dead Sea Scrolls Enoch AI",
+  "content": "Enoch could predict 14C-based dates with MAEs of 27.9 to 30.7 years...",
+  "embedding": "[0.0214, -0.0489, 0.0112, ... 768 dims]"
+}`
+      },
+      query_sessions: {
+        name: `query_sessions`,
+        firestorePath: `/users/{uid}/query_sessions/{sessionId}`,
+        sqlTable: `CREATE TABLE query_sessions (session_id UUID PRIMARY KEY, uid TEXT, query_mode TEXT, prompt TEXT, cited_chunks TEXT[], created_at TIMESTAMP);`,
+        graphqlType: `type QuerySession @table { sessionId: UUID! queryMode: String! prompt: String! citedChunks: [String!]! }`,
+        fields: [
+          { name: `session_id`, type: `uuid (PK)`, desc: `User apologia session ID` },
+          { name: `query_mode`, type: `enum`, desc: `theological_chat | scripture_summary | semantic_search` },
+          { name: `cited_chunks`, type: `array<string>`, desc: `Grounded chunk IDs returned by RAG` },
+          { name: `app_check_verified`, type: `boolean`, desc: `Enforced by Firebase App Check` }
+        ],
+        sampleJson: `{
+  "session_id": "sess-98a2",
+  "query_mode": "theological_chat",
+  "prompt": "How does 4Q114 affect Daniel dating?",
+  "cited_chunks": ["src-04-chunk-12", "src-21-chunk-03"],
+  "app_check_verified": true
+}`
+      }
+    };
+
+    // =========================================================================
+    // APPLICATION STATE (Persisted via notebookAppApi)
+    // =========================================================================
+    let appState = {
+      theme: `light`,
+      aiMode: `chat`,
+      activePresetId: `belshazzar`,
+      lens: `balanced`,
+      topK: `5`,
+      customQuery: ``,
+      history: [],
+      selectedArtifactId: `ketef-hinnom`,
+      dbMode: `firestore`,
+      selectedEntity: `artifacts`,
+      codeTab: `dart`,
+      sandbox: {
+        model: `gemini-2.5-flash`,
+        mode: `theological_chat`,
+        backend: `firestore`,
+        temp: 0.25,
+        appCheck: `true`
+      }
+    };
+
+    let enochChartInstance = null;
+
+    // =========================================================================
+    // INITIALIZATION & PERSISTENCE
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              sandbox: { ...appState.sandbox, ...(saved.sandbox || {}) },
+              history: Array.isArray(saved.history) ? saved.history : []
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback silently to default state
+      }
+
+      applyTheme(appState.theme);
+      syncUIFromState();
+      renderPresetPills();
+      renderAiWorkspace();
+      renderHistoryList();
+      filterArtifacts();
+      renderDariusModels();
+      renderEnochChart();
+      renderSchemaInspector();
+      updateFlutterCode();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors
+      }
+    }
+
+    function syncUIFromState() {
+      const lensEl = document.getElementById(`lens-select`);
+      if (lensEl) lensEl.value = appState.lens;
+      const topKEl = document.getElementById(`topk-select`);
+      if (topKEl) topKEl.value = appState.topK;
+      const queryEl = document.getElementById(`ai-query-input`);
+      if (queryEl && appState.customQuery) queryEl.value = appState.customQuery;
+
+      document.querySelectorAll(`.mode-btn[data-mode]`).forEach(btn => {
+        btn.classList.toggle(`active`, btn.dataset.mode === appState.aiMode);
+      });
+      document.querySelectorAll(`.mode-btn[data-db]`).forEach(btn => {
+        btn.classList.toggle(`active`, btn.dataset.db === appState.dbMode);
+      });
+      document.querySelectorAll(`.mode-btn[data-file]`).forEach(btn => {
+        btn.classList.toggle(`active`, btn.dataset.file === appState.codeTab);
+      });
+
+      const sbModel = document.getElementById(`sb-model`);
+      if (sbModel) sbModel.value = appState.sandbox.model;
+      const sbMode = document.getElementById(`sb-mode`);
+      if (sbMode) sbMode.value = appState.sandbox.mode;
+      const sbBackend = document.getElementById(`sb-backend`);
+      if (sbBackend) sbBackend.value = appState.sandbox.backend;
+      const sbTempSlider = document.getElementById(`sb-temp-slider`);
+      if (sbTempSlider) sbTempSlider.value = String(appState.sandbox.temp);
+      const sbTempNum = document.getElementById(`sb-temp-num`);
+      if (sbTempNum) sbTempNum.value = String(appState.sandbox.temp);
+      const sbAppCheck = document.getElementById(`sb-appcheck`);
+      if (sbAppCheck) sbAppCheck.value = appState.sandbox.appCheck;
+    }
+
+    // =========================================================================
+    // THEME TOGGLE & TOP ACTIONS
+    // =========================================================================
+    function applyTheme(theme) {
+      const validTheme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, validTheme);
+      const label = document.getElementById(`theme-label`);
+      const icon = document.getElementById(`theme-icon`);
+      if (label) label.textContent = validTheme === `dark` ? `Light Mode` : `Dark Mode`;
+      if (icon) {
+        icon.setAttribute(`data-lucide`, validTheme === `dark` ? `sun` : `moon`);
+        if (window.lucide && typeof window.lucide.createIcons === `function`) {
+          window.lucide.createIcons();
+        }
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(appState.theme);
+      renderEnochChart();
+      persistState();
+    }
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function handleResetState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Confirm Reset?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Reset State`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reset State`;
+
+      appState = {
+        theme: `light`,
+        aiMode: `chat`,
+        activePresetId: `belshazzar`,
+        lens: `balanced`,
+        topK: `5`,
+        customQuery: ``,
+        history: [],
+        selectedArtifactId: `ketef-hinnom`,
+        dbMode: `firestore`,
+        selectedEntity: `artifacts`,
+        codeTab: `dart`,
+        sandbox: {
+          model: `gemini-2.5-flash`,
+          mode: `theological_chat`,
+          backend: `firestore`,
+          temp: 0.25,
+          appCheck: `true`
+        }
+      };
+      const queryEl = document.getElementById(`ai-query-input`);
+      if (queryEl) queryEl.value = ``;
+      applyTheme(`light`);
+      syncUIFromState();
+      renderPresetPills();
+      renderAiWorkspace();
+      renderHistoryList();
+      filterArtifacts();
+      renderEnochChart();
+      renderSchemaInspector();
+      updateFlutterCode();
+      persistState();
+    }
+
+    function exportDashboardReport() {
+      const lines = [
+        `BIBLE TRUTH TOLD WITH WONDER — GROUNDED APOLOGIA DOSSIER`,
+        `Generated: ${new Date().toISOString()}`,
+        `Active Query Mode: ${appState.aiMode}`,
+        `Active Preset: ${appState.activePresetId}`,
+        `Hermeneutical Lens: ${appState.lens}`,
+        ``,
+        `--- SAVED APOLOGIA QUERY HISTORY (${appState.history.length}) ---`
+      ];
+      appState.history.forEach((h, i) => {
+        lines.push(`${i + 1}. [${h.mode.toUpperCase()}] ${h.query} (${h.timestamp})`);
+      });
+      lines.push(``, `--- TRACKED ARTIFACTS (${ARTIFACTS.length}) ---`);
+      ARTIFACTS.forEach(a => {
+        lines.push(`• ${a.name} (${a.date}) — ${a.provenance} [${a.statusLabel}] | Biblical: ${a.biblical}`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `bible-truth-wonder-dossier.txt`
+        });
+      }
+    }
+
+    // =========================================================================
+    // SECTION 01: APOLOGIA AI ASSISTANT
+    // =========================================================================
+    function renderPresetPills() {
+      const container = document.getElementById(`preset-pills`);
+      if (!container) return;
+      container.innerHTML = PRESET_DOSSIERS.map(p => `
+        <button type="button" class="prompt-pill ${p.id === appState.activePresetId ? `active` : ``}" onclick="selectPreset('${p.id}')">
+          ${p.label}
+        </button>
+      `).join(``);
+    }
+
+    function selectPreset(id) {
+      appState.activePresetId = id;
+      const preset = PRESET_DOSSIERS.find(p => p.id === id);
+      const inputEl = document.getElementById(`ai-query-input`);
+      if (preset && inputEl) {
+        inputEl.value = `Analyze ${preset.topic} using Top-${appState.topK} grounded sources.`;
+        appState.customQuery = inputEl.value;
+      }
+      renderPresetPills();
+      renderAiWorkspace();
+      persistState();
+    }
+
+    function loadPresetAndScroll(id) {
+      selectPreset(id);
+      scrollToSection(`sec-ai`);
+    }
+
+    function setQueryMode(mode) {
+      appState.aiMode = mode;
+      document.querySelectorAll(`.mode-btn[data-mode]`).forEach(btn => {
+        btn.classList.toggle(`active`, btn.dataset.mode === mode);
+      });
+      const badge = document.getElementById(`ai-mode-badge`);
+      const modeNames = {
+        chat: `Mode: Theological Chat`,
+        summary: `Mode: Scripture Summarization`,
+        search: `Mode: Semantic Apologia Search`
+      };
+      if (badge) badge.textContent = modeNames[mode] || `Mode: Theological Chat`;
+      renderAiWorkspace();
+      persistState();
+    }
+
+    function onLensChange(val) {
+      appState.lens = val;
+      renderAiWorkspace();
+      persistState();
+    }
+
+    function onTopKChange(val) {
+      appState.topK = val;
+      renderAiWorkspace();
+      persistState();
+    }
+
+    function runApologiaQuery() {
+      const inputEl = document.getElementById(`ai-query-input`);
+      const queryText = inputEl ? inputEl.value.trim() : ``;
+      const lower = queryText.toLowerCase();
+
+      // Intelligent topic routing across all 49-source dossiers
+      if (lower.includes(`belshazzar`) || lower.includes(`ur`) || lower.includes(`third`)) {
+        appState.activePresetId = `belshazzar`;
+      } else if (lower.includes(`darius`) || lower.includes(`cyaxares`) || lower.includes(`gubaru`) || lower.includes(`ugbaru`)) {
+        appState.activePresetId = `darius`;
+      } else if (lower.includes(`ketef`) || lower.includes(`hinnom`) || lower.includes(`numbers 6`) || lower.includes(`silver`)) {
+        appState.activePresetId = `ketef`;
+      } else if (lower.includes(`tel dan`) || lower.includes(`david`) || lower.includes(`mesha`) || lower.includes(`stele`)) {
+        appState.activePresetId = `teldan`;
+      } else if (lower.includes(`shroud`) || lower.includes(`turin`) || lower.includes(`sturp`)) {
+        appState.activePresetId = `shroud`;
+      } else if (lower.includes(`enoch`) || lower.includes(`dead sea`) || lower.includes(`4q114`) || lower.includes(`qumran`) || lower.includes(`paleograph`)) {
+        appState.activePresetId = `enoch`;
+      } else if (lower.includes(`ebal`) || lower.includes(`hammam`) || lower.includes(`airburst`) || lower.includes(`tunguska`) || lower.includes(`sodom`)) {
+        appState.activePresetId = `airburst`;
+      }
+
+      appState.customQuery = queryText;
+      const preset = PRESET_DOSSIERS.find(p => p.id === appState.activePresetId) || PRESET_DOSSIERS[0];
+
+      const entry = {
+        id: `q-${Date.now()}`,
+        presetId: preset.id,
+        mode: appState.aiMode,
+        lens: appState.lens,
+        query: queryText || preset.topic,
+        timestamp: new Date().toLocaleTimeString([], { hour: `2-digit`, minute: `2-digit` })
+      };
+
+      appState.history = [entry, ...appState.history].slice(0, 12);
+      renderPresetPills();
+      renderAiWorkspace(queryText);
+      renderHistoryList();
+      persistState();
+    }
+
+    function renderAiWorkspace(overridePrompt) {
+      const preset = PRESET_DOSSIERS.find(p => p.id === appState.activePresetId) || PRESET_DOSSIERS[0];
+      const modeTag = document.getElementById(`resp-mode-tag`);
+      const topicMeta = document.getElementById(`resp-topic-meta`);
+      const confTag = document.getElementById(`resp-confidence-tag`);
+      const answerEl = document.getElementById(`ai-answer-content`);
+      const citeStrip = document.getElementById(`ai-citation-strip`);
+      const sysWell = document.getElementById(`system-prompt-preview`);
+
+      const modeLabels = {
+        chat: `THEOLOGICAL CHAT`,
+        summary: `SCRIPTURE SUMMARIZATION`,
+        search: `SEMANTIC APOLOGIA SEARCH`
+      };
+      if (modeTag) modeTag.textContent = modeLabels[appState.aiMode] || `THEOLOGICAL CHAT`;
+      if (topicMeta) topicMeta.textContent = `Dossier: ${preset.topic}`;
+      if (confTag) confTag.textContent = preset.confidence;
+
+      const modeObj = preset.responses[appState.aiMode] || preset.responses.chat;
+      const htmlBody = modeObj[appState.lens] || modeObj.balanced;
+
+      const queryEcho = overridePrompt
+        ? `<p style="font-family: var(--font-label); font-size: 0.78rem; color: var(--secondary); margin-bottom: var(--space-sm);">PROMPT: "${overridePrompt.replace(/</g, `&lt;`)}" · LENS: ${appState.lens.toUpperCase()} · TOP-${appState.topK}</p>`
+        : ``;
+
+      if (answerEl) {
+        answerEl.innerHTML = queryEcho + htmlBody;
+      }
+
+      if (citeStrip) {
+        citeStrip.innerHTML = preset.citations.map(c => `
+          <div class="citation-chip">
+            <strong>${c.source}</strong>
+            <span>${c.detail}</span>
+          </div>
+        `).join(``);
+      }
+
+      if (sysWell) {
+        sysWell.textContent = `${preset.systemPrompt}\nMODE: ${appState.aiMode} | HERMENEUTIC_LENS: ${appState.lens} | TOP_K: ${appState.topK}\nRULE: Distinguish consensus synchronisms from contested or unresolved hypotheses.`;
+      }
+    }
+
+    function renderHistoryList() {
+      const list = document.getElementById(`query-history-list`);
+      const countEl = document.getElementById(`history-count`);
+      if (countEl) countEl.textContent = `${appState.history.length} ${appState.history.length === 1 ? `query` : `queries`}`;
+      if (!list) return;
+
+      if (appState.history.length === 0) {
+        list.innerHTML = `<div style="padding: var(--space-sm); font-size: 0.85rem; color: var(--on-surface-variant);">No custom queries logged yet. Select a dossier preset or type a question above and click <strong>Run Apologia Query</strong>.</div>`;
+        return;
+      }
+
+      list.innerHTML = appState.history.map(h => `
+        <button type="button" class="history-item" onclick="loadHistoryEntry('${h.id}')">
+          <div style="display: flex; justify-content: space-between; width: 100%; font-family: var(--font-label); font-size: 0.7rem; color: var(--secondary);">
+            <span>${h.mode.toUpperCase()} · ${h.lens.toUpperCase()}</span>
+            <span>${h.timestamp}</span>
+          </div>
+          <span style="font-size: 0.84rem; font-weight: 600;">${h.query.replace(/</g, `&lt;`)}</span>
+        </button>
+      `).join(``);
+    }
+
+    function loadHistoryEntry(id) {
+      const entry = appState.history.find(h => h.id === id);
+      if (!entry) return;
+      appState.activePresetId = entry.presetId;
+      appState.aiMode = entry.mode;
+      appState.lens = entry.lens;
+      appState.customQuery = entry.query;
+      syncUIFromState();
+      renderPresetPills();
+      renderAiWorkspace(entry.query);
+      persistState();
+    }
+
+    function copySystemPrompt() {
+      const well = document.getElementById(`system-prompt-preview`);
+      const status = document.getElementById(`prompt-copy-status`);
+      if (!well) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(well.textContent).then(() => {
+          if (status) status.textContent = `System prompt copied to clipboard.`;
+        }).catch(() => {
+          if (status) status.textContent = `Copy ready from inspector box above.`;
+        });
+      }
+    }
+
+    // =========================================================================
+    // SECTION 02: ARTIFACT & MANUSCRIPT EXPLORER
+    // =========================================================================
+    function filterArtifacts() {
+      const searchEl = document.getElementById(`artifact-search`);
+      const catEl = document.getElementById(`artifact-category`);
+      const statusEl = document.getElementById(`artifact-status`);
+      const tbody = document.getElementById(`artifact-table-body`);
+      const badge = document.getElementById(`explorer-count-badge`);
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `all`;
+      const stat = statusEl ? statusEl.value : `all`;
+
+      const filtered = ARTIFACTS.filter(a => {
+        const matchCat = cat === `all` || a.category === cat;
+        const matchStat = stat === `all` || a.status === stat;
+        const haystack = `${a.name} ${a.date} ${a.provenance} ${a.biblical} ${a.summary} ${a.method}`.toLowerCase();
+        const matchQ = !q || haystack.includes(q);
+        return matchCat && matchStat && matchQ;
+      });
+
+      if (badge) badge.textContent = `Showing ${filtered.length} of ${ARTIFACTS.length} records`;
+
+      if (tbody) {
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" style="padding: var(--space-lg); text-align: center; color: var(--on-surface-variant);">No artifacts match the active filters. Clear the search box or switch horizons.</td></tr>`;
+        } else {
+          if (!filtered.some(a => a.id === appState.selectedArtifactId)) {
+            appState.selectedArtifactId = filtered[0].id;
+          }
+          tbody.innerHTML = filtered.map(a => {
+            const tagClass = a.status === `consensus` ? `tag-positive` : (a.status === `debated` ? `tag-warning` : `tag-error`);
+            return `
+              <tr class="${a.id === appState.selectedArtifactId ? `selected` : ``}" onclick="selectArtifact('${a.id}')">
+                <td>
+                  <strong style="display: block; color: var(--on-surface);">${a.name}</strong>
+                  <span style="font-size: 0.78rem; color: var(--on-surface-variant);">${a.biblical}</span>
+                </td>
+                <td class="tabular-date">${a.date}</td>
+                <td style="font-size: 0.82rem; color: var(--on-surface-variant);">${a.provenance}</td>
+                <td><span class="tag ${tagClass}">${a.statusLabel}</span></td>
+              </tr>
+            `;
+          }).join(``);
+        }
+      }
+
+      renderArtifactDetail();
+    }
+
+    function selectArtifact(id) {
+      appState.selectedArtifactId = id;
+      filterArtifacts();
+      persistState();
+    }
+
+    function renderArtifactDetail() {
+      const panel = document.getElementById(`artifact-detail-panel`);
+      if (!panel) return;
+      const art = ARTIFACTS.find(a => a.id === appState.selectedArtifactId) || ARTIFACTS[0];
+      const tagClass = art.status === `consensus` ? `tag-positive` : (art.status === `debated` ? `tag-warning` : `tag-error`);
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); border-bottom: 1px solid var(--outline-variant); padding-bottom: var(--space-sm);">
+          <span class="tag ${tagClass}">${art.statusLabel}</span>
+          <span class="dossier-meta">${art.date}</span>
+        </div>
+        <div>
+          <h3 class="section-heading" style="font-size: 1.35rem;">${art.name}</h3>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.88rem; font-weight: 600; color: var(--secondary);">${art.provenance}</p>
+        </div>
+        <dl class="spec-grid">
+          <div class="spec-item"><dt>Material / Medium</dt><dd>${art.material}</dd></div>
+          <div class="spec-item"><dt>Script / Typology</dt><dd>${art.script}</dd></div>
+          <div class="spec-item"><dt>Scientific Analysis</dt><dd>${art.method}</dd></div>
+          <div class="spec-item"><dt>Biblical Synchronism</dt><dd>${art.biblical}</dd></div>
+        </dl>
+        <div>
+          <span class="field-label">Archaeological &amp; Epigraphic Significance</span>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem; line-height: 1.6;">${art.summary}</p>
+        </div>
+        <div class="aside-box" style="padding: var(--space-md);">
+          <span class="field-label">Scholarly Consensus &amp; Methodological Nuance</span>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.88rem; color: var(--on-surface-variant); line-height: 1.55;">${art.debate}</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="sendArtifactToAi('${art.id}')">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>Interrogate in Apologia AI</span>
+          </button>
+        </div>
+      `;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function sendArtifactToAi(artifactId) {
+      const art = ARTIFACTS.find(a => a.id === artifactId);
+      if (!art) return;
+      const presetMap = {
+        'ketef-hinnom': `ketef`,
+        'tel-dan': `teldan`,
+        'mesha-stele': `teldan`,
+        'nabonidus-cylinders': `belshazzar`,
+        'nabonidus-chronicle': `darius`,
+        'dss-enoch': `enoch`,
+        'shroud-of-turin': `shroud`,
+        'mt-ebal': `airburst`,
+        'tall-el-hammam': `airburst`
+      };
+      appState.activePresetId = presetMap[artifactId] || `teldan`;
+      const inputEl = document.getElementById(`ai-query-input`);
+      if (inputEl) {
+        inputEl.value = `Explain the scientific methodology and biblical relevance of ${art.name} (${art.date}).`;
+      }
+      renderPresetPills();
+      runApologiaQuery();
+      scrollToSection(`sec-ai`);
+    }
+
+    // =========================================================================
+    // CHART.JS: ENOCH AI DATING COMPARISON
+    // =========================================================================
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function renderEnochChart() {
+      const canvas = document.getElementById(`enoch-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const metricSelect = document.getElementById(`chart-metric-select`);
+      const metric = metricSelect ? metricSelect.value : `comparison`;
+
+      if (enochChartInstance) {
+        enochChartInstance.destroy();
+      }
+
+      const c1 = getCssVar(`--data-1`) || `#1f4e5f`;
+      const c2 = getCssVar(`--data-2`) || `#d99000`;
+      const c3 = getCssVar(`--data-3`) || `#2b6e52`;
+      const txt = getCssVar(`--on-surface`) || `#17181a`;
+      const muted = getCssVar(`--on-surface-variant`) || `#56585c`;
+      const grid = getCssVar(`--outline-variant`) || `#dedad0`;
+
+      const labels = ENOCH_DATA.map(d => d.label);
+
+      const datasets = metric === `comparison`
+        ? [
+            {
+              label: `Traditional Paleography Midpoint (Year BCE)`,
+              data: ENOCH_DATA.map(d => Math.abs(d.trad)),
+              backgroundColor: c1,
+              borderRadius: 3
+            },
+            {
+              label: `Enoch AI + ¹⁴C Midpoint (Year BCE)`,
+              data: ENOCH_DATA.map(d => Math.abs(d.enoch)),
+              backgroundColor: c2,
+              borderRadius: 3
+            }
+          ]
+        : [
+            {
+              label: `Years Shifted Older (+) or Younger (-) by Enoch AI`,
+              data: ENOCH_DATA.map(d => Math.abs(d.enoch) - Math.abs(d.trad)),
+              backgroundColor: ENOCH_DATA.map(d => (Math.abs(d.enoch) - Math.abs(d.trad)) >= 0 ? c3 : c2),
+              borderRadius: 3
+            }
+          ];
+
+      enochChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                color: txt,
+                font: { family: `'Geist Mono', monospace`, size: 11 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                afterBody: function(items) {
+                  const idx = items[0] ? items[0].dataIndex : 0;
+                  const row = ENOCH_DATA[idx];
+                  return row ? `Published Window: ${row.rangeEnoch}` : ``;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: muted, font: { family: `'Geist Mono', monospace`, size: 11 } },
+              grid: { display: false }
+            },
+            y: {
+              title: {
+                display: true,
+                text: metric === `comparison` ? `Years BCE (Older = Higher)` : `Shift in Years (Older = Positive)`,
+                color: muted,
+                font: { family: `'Geist Mono', monospace`, size: 11 }
+              },
+              ticks: { color: muted, font: { family: `'Geist Mono', monospace`, size: 11 } },
+              grid: { color: grid }
+            }
+          }
+        }
+      });
+    }
+
+    function updateEnochChart() {
+      renderEnochChart();
+    }
+
+    // =========================================================================
+    // SECTION 03: DARIUS THE MEDE MATRIX
+    // =========================================================================
+    function renderDariusModels() {
+      const grid = document.getElementById(`darius-models-grid`);
+      if (!grid) return;
+      grid.innerHTML = DARIUS_MODELS.map(m => `
+        <article class="model-card ${m.featured ? `featured` : ``}">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+            <strong style="font-family: var(--font-headline); font-size: 1.08rem;">${m.name}</strong>
+            ${m.featured ? `<span class="tag tag-amber">REAPPRAISAL</span>` : ``}
+          </div>
+          <div style="font-size: 0.82rem; color: var(--secondary); font-weight: 600;">${m.scholars}</div>
+          <div style="font-size: 0.82rem; color: var(--on-surface-variant);"><strong>Sources:</strong> ${m.sources}</div>
+          <div style="font-size: 0.85rem; margin-top: var(--space-xs);"><strong>Scriptural Fit:</strong> ${m.alignment}</div>
+          <div style="font-size: 0.84rem; color: var(--on-surface-variant); border-top: 1px solid var(--outline-variant); padding-top: var(--space-xs); margin-top: auto;">
+            <strong>Primary Objection:</strong> ${m.objection}
+          </div>
+        </article>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // SECTION 04: FIREBASE SCHEMA VISUALIZER
+    // =========================================================================
+    function setDbMode(mode) {
+      appState.dbMode = mode;
+      document.querySelectorAll(`.mode-btn[data-db]`).forEach(btn => {
+        btn.classList.toggle(`active`, btn.dataset.db === mode);
+      });
+      const badge = document.getElementById(`schema-mode-badge`);
+      if (badge) badge.textContent = mode === `firestore` ? `Engine: Cloud Firestore + Vector` : `Engine: Firebase Data Connect (PostgreSQL)`;
+      renderSchemaInspector();
+      persistState();
+    }
+
+    function selectSchemaEntity(entityKey) {
+      appState.selectedEntity = entityKey;
+      document.querySelectorAll(`.schema-node`).forEach(g => {
+        g.classList.toggle(`active`, g.id === `node-${entityKey}`);
+      });
+      renderSchemaInspector();
+      persistState();
+    }
+
+    function simulateSemanticLookup() {
+      selectSchemaEntity(`apologia_chunks`);
+      const note = document.getElementById(`rag-simulation-note`);
+      if (note) {
+        note.innerHTML = `<strong>RAG Trace Executed:</strong> Gemini embedding query → <code>apologia_chunks.findNearest(vector(768), COSINE)</code> → Joined <code>artifacts</code> (ketef-hinnom, tel-dan) &amp; <code>manuscript_datings</code> (4Q114).`;
+      }
+    }
+
+    function renderSchemaInspector() {
+      const box = document.getElementById(`schema-inspector`);
+      if (!box) return;
+      const ent = SCHEMA_ENTITIES[appState.selectedEntity] || SCHEMA_ENTITIES.artifacts;
+      const isFirestore = appState.dbMode === `firestore`;
+
+      box.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); border-bottom: 1px solid var(--outline-variant); padding-bottom: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="tag tag-slate">${isFirestore ? `FIRESTORE COLLECTION` : `POSTGRESQL TABLE`}</span>
+            <h3 class="section-heading" style="margin-top: var(--space-xs);">${ent.name}</h3>
+          </div>
+          <span class="dossier-meta">${isFirestore ? ent.firestorePath : `Data Connect GraphQL`}</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-xs); margin-bottom: var(--space-md);">
+          <span class="field-label">Indexed Fields &amp; Types</span>
+          ${ent.fields.map(f => `
+            <div style="display: flex; justify-content: space-between; gap: var(--space-sm); font-size: 0.83rem; padding: 4px 0; border-bottom: 1px solid var(--outline-variant);">
+              <code style="font-family: var(--font-label); color: var(--secondary); font-weight: 600;">${f.name}</code>
+              <span style="color: var(--on-surface-variant); text-align: right;">${f.type} — ${f.desc}</span>
+            </div>
+          `).join(``)}
+        </div>
+
+        <div class="field-group" style="margin-bottom: var(--space-md);">
+          <span class="field-label">${isFirestore ? `Sample Firestore Document Payload` : `PostgreSQL & Data Connect GraphQL DDL`}</span>
+          <pre class="system-prompt-well" style="margin: 0;">${isFirestore ? ent.sampleJson : `${ent.sqlTable}\n\n${ent.graphqlType}`}</pre>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 05: FLUTTER & FIREBASE AI LOGIC SANDBOX
+    // =========================================================================
+    function syncTempFromSlider(val) {
+      const numEl = document.getElementById(`sb-temp-num`);
+      if (numEl) numEl.value = val;
+      appState.sandbox.temp = parseFloat(val);
+      updateFlutterCode();
+    }
+
+    function syncTempFromNumber(val) {
+      let parsed = parseFloat(val);
+      if (isNaN(parsed)) parsed = 0.25;
+      parsed = Math.max(0, Math.min(1, parsed));
+      const sliderEl = document.getElementById(`sb-temp-slider`);
+      if (sliderEl) sliderEl.value = String(parsed);
+      appState.sandbox.temp = parsed;
+      updateFlutterCode();
+    }
+
+    function setCodeTab(tab) {
+      appState.codeTab = tab;
+      document.querySelectorAll(`.mode-btn[data-file]`).forEach(btn => {
+        btn.classList.toggle(`active`, btn.dataset.file === tab);
+      });
+      renderFlutterCodeText();
+      persistState();
+    }
+
+    function updateFlutterCode() {
+      const m = document.getElementById(`sb-model`);
+      const md = document.getElementById(`sb-mode`);
+      const b = document.getElementById(`sb-backend`);
+      const ac = document.getElementById(`sb-appcheck`);
+      if (m) appState.sandbox.model = m.value;
+      if (md) appState.sandbox.mode = md.value;
+      if (b) appState.sandbox.backend = b.value;
+      if (ac) appState.sandbox.appCheck = ac.value;
+
+      const rulesTab = document.getElementById(`rules-tab-label`);
+      if (rulesTab) {
+        rulesTab.textContent = appState.sandbox.backend === `firestore` ? `firestore.rules` : `schema.gql`;
+      }
+
+      renderFlutterCodeText();
+      persistState();
+    }
+
+    function getGeneratedSnippet() {
+      const { model, mode, backend, temp, appCheck } = appState.sandbox;
+      const appCheckInit = appCheck === `true`
+        ? `  await FirebaseAppCheck.instance.activate(\n    androidProvider: AndroidProvider.playIntegrity,\n    appleProvider: AppleProvider.appAttest,\n  );`
+        : `  // Local emulator mode: App Check disabled`;
+
+      const backendCall = backend === `firestore`
+        ? `  // Semantic vector lookup against 49-source Firestore collection\n  final chunksSnap = await FirebaseFirestore.instance\n      .collection('apologia_chunks')\n      .findNearest(\n        vectorField: 'embedding',\n        queryVector: VectorValue(queryEmbedding),\n        limit: 5,\n        distanceMeasure: DistanceMeasure.cosine,\n      )\n      .get();`
+        : `  // Typed relational query via Firebase Data Connect (PostgreSQL)\n  final res = await ApologiaConnector.instance\n      .searchArtifactsAndChunks(topic: userQuery)\n      .execute();`;
+
+      const modeInstruction = mode === `scripture_summary`
+        ? `Summarize the biblical passage and link exact archaeological synchronisms (e.g., Ketef Hinnom for Num 6:24-26, Nabonidus Cylinders for Dan 5:16).`
+        : (mode === `semantic_search`
+            ? `Return ranked archaeological evidence chunks with consensus status and conflicting scholarly views.`
+            : `Answer apologetic questions transparently, distinguishing broad epigraphic consensus from contested hypotheses.`);
+
+      if (appState.codeTab === `pubspec`) {
+        return `name: bible_truth_told_with_wonder
+description: Biblical archaeology & Firebase AI Logic Flutter client
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^3.12.0
+  firebase_ai: ^2.0.0
+  ${backend === `firestore` ? `cloud_firestore: ^5.6.0` : `firebase_data_connect: ^0.1.5`}
+  ${appCheck === `true` ? `firebase_app_check: ^0.3.2` : `# firebase_app_check omitted in emulator profile`}`;
+      }
+
+      if (appState.codeTab === `rules`) {
+        if (backend === `firestore`) {
+          return `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public read-only archaeological dossiers & embeddings
+    match /artifacts/{artifactId} {
+      allow read: if ${appCheck === `true` ? `request.app != null` : `true`};
+      allow write: if false;
+    }
+    match /apologia_chunks/{chunkId} {
+      allow read: if ${appCheck === `true` ? `request.app != null` : `true`};
+      allow write: if false;
+    }
+    // User-scoped Apologia AI query history
+    match /users/{uid}/query_sessions/{sessionId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}`;
+        }
+        return `# Firebase Data Connect PostgreSQL GraphQL Schema
+type Artifact @table {
+  id: String! @col(name: "id")
+  title: String!
+  dateLabel: String!
+  provenance: String!
+  consensusStatus: String!
+}
+
+type ApologiaChunk @table {
+  chunkId: String!
+  sourceNum: Int!
+  topic: String!
+  content: String!
+  embedding: Vector! @col(size: 768)
+}
+
+query SearchApologia($queryVector: Vector!) @auth(level: PUBLIC) {
+  apologiaChunks(
+    orderBy: [{ embedding: { l2: $queryVector } }]
+    limit: 5
+  ) {
+    chunkId
+    sourceNum
+    topic
+    content
+  }
+}`;
+      }
+
+      return `import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_ai/firebase_ai.dart';
+${backend === `firestore` ? `import 'package:cloud_firestore/cloud_firestore.dart';` : `import 'package:firebase_data_connect/firebase_data_connect.dart';`}
+${appCheck === `true` ? `import 'package:firebase_app_check/firebase_app_check.dart';` : ``}
+
+/// Initializes Firebase AI Logic without exposing private Gemini API keys.
+Future<void> initBibleWonderAi() async {
+  await Firebase.initializeApp();
+${appCheckInit}
+}
+
+Future<String> askApologiaAssistant(String userQuery, List<double> queryEmbedding) async {
+  final model = FirebaseAI.googleAI().generativeModel(
+    model: '${model}',
+    generationConfig: GenerationConfig(
+      temperature: ${temp},
+      maxOutputTokens: 1024,
+    ),
+    systemInstruction: Content.system(
+      'You are the Bible Truth Told With Wonder assistant grounded in 49 '
+      'archaeological sources (Ketef Hinnom, Tel Dan, Nabonidus Cylinders, '
+      'Enoch AI Dead Sea Scrolls, Shroud of Turin STURP). ${modeInstruction}',
+    ),
+  );
+
+${backendCall}
+
+  final prompt = Content.text('Context loaded. User Query: \$userQuery');
+  final response = await model.generateContent([prompt]);
+  return response.text ?? 'No grounded response generated.';
+}`;
+    }
+
+    function renderFlutterCodeText() {
+      const pre = document.getElementById(`flutter-code-output`);
+      if (pre) {
+        pre.textContent = getGeneratedSnippet();
+      }
+    }
+
+    function copyFlutterCode() {
+      const status = document.getElementById(`code-action-status`);
+      const text = getGeneratedSnippet();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (status) status.textContent = `Copied ${appState.codeTab} snippet to clipboard.`;
+        }).catch(() => {
+          if (status) status.textContent = `Select text inside code block to copy.`;
+        });
+      }
+    }
+
+    function downloadFlutterCode() {
+      const names = {
+        dart: `apologia_service.dart`,
+        pubspec: `pubspec.yaml`,
+        rules: appState.sandbox.backend === `firestore` ? `firestore.rules` : `schema.gql`
+      };
+      const filename = names[appState.codeTab] || `apologia_service.dart`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: getGeneratedSnippet(),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename
+        });
+        const status = document.getElementById(`code-action-status`);
+        if (status) status.textContent = `Downloaded ${filename}.`;
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
