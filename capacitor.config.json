@@ -1,0 +1,15 @@
+{
+  "appId": "systems.xoras.bibletruthwonder",
+  "appName": "Bible Truth Told With Wonder",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

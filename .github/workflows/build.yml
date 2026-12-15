@@ -1,0 +1,107 @@
+name: Build & Release Installers (macOS DMG, Windows EXE, Android APK)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan-and-test:
+    name: XORAS Sentry AST Scan & Unit Test Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: XORAS Sentry v2.0.0 Security Scan
+        uses: aoxendine3/xoras-sentry@1d5234472c069236056c6237156050d5c7984785 # v2.0.0
+        with:
+          target_path: "."
+          fail_on_secrets: "true"
+
+      - name: Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install & Test Fellowship Backend (25+ Guard & Controller Tests)
+        run: |
+          npm --prefix functions ci
+          npm --prefix functions test
+
+      - name: Install & Build Frontend PWA
+        run: |
+          npm ci
+          npm run build
+
+  build-macos:
+    name: Build macOS DMG (Drag to Applications)
+    needs: scan-and-test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Build Frontend, Backend & macOS DMG
+        run: |
+          npm --prefix functions ci && npm --prefix functions run build
+          npm ci
+          npm run desktop:mac
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: BibleTruthToldWithWonder-macOS-DMG
+          path: dist-desktop/*.dmg
+
+  build-windows:
+    name: Build Windows Installer (Setup EXE)
+    needs: scan-and-test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Build Frontend, Backend & Windows Inno Setup Installer
+        shell: pwsh
+        run: |
+          npm --prefix functions ci
+          npm --prefix functions run build
+          npm ci
+          npm run build
+          $env:BTWW_VERSION = (node -p "require('./package.json').version")
+          iscc packaging/windows/BibleTruthToldWithWonder.iss
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: BibleTruthToldWithWonder-Windows-Setup
+          path: dist-desktop/*.exe
+
+  build-android:
+    name: Build Android APK (Capacitor)
+    needs: scan-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Build Web Bundle & Debug Android APK
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: BibleTruthToldWithWonder-Android-APK
+          path: android/app/build/outputs/apk/debug/*.apk

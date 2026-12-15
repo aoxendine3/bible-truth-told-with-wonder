@@ -1,0 +1,382 @@
+{
+  "version": "1.0.0",
+  "note": "Open or freely readable scholarly resources. Agents cite these by id as [L:id]. Access: open = free to read; free-account = free after sign-up; catalogue = free to search, items vary.",
+  "resources": [
+    {
+      "id": "bible_api",
+      "title": "bible-api.com (World English Bible)",
+      "url": "https://bible-api.com/",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "description": "Open API serving the public-domain World English Bible; the fellowship pulls verse text from it live so quotations are exact."
+    },
+    {
+      "id": "stepbible",
+      "title": "STEP Bible (Tyndale House, Cambridge)",
+      "url": "https://www.stepbible.org/",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "description": "Free Bible study tool with original-language texts, morphology and lexicons, built by Tyndale House, Cambridge."
+    },
+    {
+      "id": "blueletterbible",
+      "title": "Blue Letter Bible",
+      "url": "https://www.blueletterbible.org/",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "description": "Many translations side by side with Strong's-keyed Hebrew and Greek lexicon entries and concordance."
+    },
+    {
+      "id": "biblehub",
+      "title": "Bible Hub",
+      "url": "https://biblehub.com/",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "description": "Parallel translations, interlinear Hebrew and Greek, and classic commentaries by verse."
+    },
+    {
+      "id": "netbible",
+      "title": "NET Bible with translators' notes",
+      "url": "https://netbible.org/",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "description": "Modern translation with about 60,000 notes explaining textual and translation decisions."
+    },
+    {
+      "id": "sblgnt",
+      "title": "SBL Greek New Testament",
+      "url": "https://sblgnt.com/",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "description": "Critical Greek New Testament edited by Michael Holmes, with an apparatus of major editions."
+    },
+    {
+      "id": "openscriptures",
+      "title": "Open Scriptures Hebrew Bible (morphology)",
+      "url": "https://hb.openscriptures.org/",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "description": "Open, morphologically tagged Westminster Leningrad Codex Hebrew text."
+    },
+    {
+      "id": "sefaria",
+      "title": "Sefaria",
+      "url": "https://www.sefaria.org/",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "description": "Tanakh with classical Jewish commentaries (Rashi, Ibn Ezra, Ramban), Talmud and Midrash, in Hebrew and English."
+    },
+    {
+      "id": "perseus",
+      "title": "Perseus Digital Library (Tufts)",
+      "url": "https://www.perseus.tufts.edu/hopper/",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "description": "Greek and Latin texts with the LSJ Greek lexicon and Lewis & Short Latin dictionary."
+    },
+    {
+      "id": "lxx_ccat",
+      "title": "Septuagint (Rahlfs) at CCAT, University of Pennsylvania",
+      "url": "http://ccat.sas.upenn.edu/gopher/text/religion/biblical/lxxmorph/",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "description": "Morphologically analysed Greek Old Testament (Rahlfs edition)."
+    },
+    {
+      "id": "dss_leon_levy",
+      "title": "Leon Levy Dead Sea Scrolls Digital Library (Israel Antiquities Authority)",
+      "url": "https://www.deadseascrolls.org.il/",
+      "category": "Manuscripts & textual criticism",
+      "access": "open",
+      "description": "High-resolution images of thousands of Dead Sea Scroll fragments with catalogue data."
+    },
+    {
+      "id": "dss_israel_museum",
+      "title": "The Digital Dead Sea Scrolls (Israel Museum)",
+      "url": "http://dss.collections.imj.org.il/",
+      "category": "Manuscripts & textual criticism",
+      "access": "open",
+      "description": "Complete images of the Great Isaiah Scroll and other major scrolls with translation."
+    },
+    {
+      "id": "codex_sinaiticus",
+      "title": "Codex Sinaiticus Project",
+      "url": "https://codexsinaiticus.org/",
+      "category": "Manuscripts & textual criticism",
+      "access": "open",
+      "description": "Full digital images and transcription of the fourth-century Greek Bible."
+    },
+    {
+      "id": "csntm",
+      "title": "Center for the Study of New Testament Manuscripts",
+      "url": "https://www.csntm.org/",
+      "category": "Manuscripts & textual criticism",
+      "access": "open",
+      "description": "Digital images of thousands of Greek New Testament manuscripts."
+    },
+    {
+      "id": "ntvmr",
+      "title": "New Testament Virtual Manuscript Room (INTF Münster)",
+      "url": "https://ntvmr.uni-muenster.de/",
+      "category": "Manuscripts & textual criticism",
+      "access": "open",
+      "description": "The official registry (Kurzgefasste Liste) and images of Greek New Testament manuscripts."
+    },
+    {
+      "id": "aleppo_codex",
+      "title": "Aleppo Codex",
+      "url": "https://www.aleppocodex.org/",
+      "category": "Manuscripts & textual criticism",
+      "access": "open",
+      "description": "Images and history of the tenth-century Masoretic codex."
+    },
+    {
+      "id": "tc_journal",
+      "title": "TC: A Journal of Biblical Textual Criticism",
+      "url": "https://jbtc.org/",
+      "category": "Manuscripts & textual criticism",
+      "access": "open",
+      "description": "Peer-reviewed open-access journal on the text of the Hebrew Bible, Septuagint and New Testament."
+    },
+    {
+      "id": "evangelical_tc",
+      "title": "Evangelical Textual Criticism (blog)",
+      "url": "https://evangelicaltextualcriticism.blogspot.com/",
+      "category": "Manuscripts & textual criticism",
+      "access": "open",
+      "description": "Discussion by working textual critics; useful for current debates, not a primary source."
+    },
+    {
+      "id": "british_museum",
+      "title": "British Museum Collection Online",
+      "url": "https://www.britishmuseum.org/collection",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "description": "Catalogue records and images for the Cyrus Cylinder, Babylonian Chronicles, Black Obelisk, Lachish reliefs and more."
+    },
+    {
+      "id": "louvre",
+      "title": "Louvre Collections",
+      "url": "https://collections.louvre.fr/en/",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "description": "Catalogue records for the Mesha Stele and other Near Eastern objects."
+    },
+    {
+      "id": "israel_museum",
+      "title": "Israel Museum, Jerusalem — Collections",
+      "url": "https://www.imj.org.il/en/collections",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "description": "Catalogue for the Tel Dan Stele, Ketef Hinnom amulets, Siloam inscription and more."
+    },
+    {
+      "id": "oracc",
+      "title": "ORACC — Open Richly Annotated Cuneiform Corpus",
+      "url": "http://oracc.museum.upenn.edu/",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "description": "Edited cuneiform texts including Assyrian royal inscriptions (RINAP) and Babylonian chronicles."
+    },
+    {
+      "id": "livius",
+      "title": "Livius.org — Mesopotamian chronicles",
+      "url": "https://www.livius.org/sources/content/mesopotamian-chronicles/",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "description": "English translations of the Babylonian Chronicles (Grayson numbering) with notes."
+    },
+    {
+      "id": "cdli",
+      "title": "Cuneiform Digital Library Initiative",
+      "url": "https://cdli.mpiwg-berlin.mpg.de/",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "description": "Images and transliterations of hundreds of thousands of cuneiform tablets."
+    },
+    {
+      "id": "inscriptifact",
+      "title": "InscriptiFact (USC West Semitic Research)",
+      "url": "https://www.inscriptifact.com/",
+      "category": "Archaeology & inscriptions",
+      "access": "free-account",
+      "description": "High-resolution imaging of ancient inscriptions and manuscripts for researchers."
+    },
+    {
+      "id": "nea_journal",
+      "title": "Near Eastern Archaeology (ASOR)",
+      "url": "https://www.asor.org/nea/",
+      "category": "Archaeology & inscriptions",
+      "access": "catalogue",
+      "description": "The American Society of Overseas Research's journal for general readers; some articles open."
+    },
+    {
+      "id": "bas_library",
+      "title": "Biblical Archaeology Society — Bible History Daily",
+      "url": "https://www.biblicalarchaeology.org/daily/",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "description": "Popular articles on finds and debates; good for orientation, verify against primary publications."
+    },
+    {
+      "id": "temple_mount_sifting",
+      "title": "Temple Mount Sifting Project",
+      "url": "https://tmsifting.org/en/",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "description": "Finds and reports from sifting debris removed from the Temple Mount, including bullae."
+    },
+    {
+      "id": "ancient_texts_ane",
+      "title": "Electronic Tools and Ancient Near Eastern Archives (ETANA)",
+      "url": "http://www.etana.org/",
+      "category": "Ancient history",
+      "access": "open",
+      "description": "Digitised core texts and reference works on the ancient Near East."
+    },
+    {
+      "id": "oi_chicago",
+      "title": "ISAC (Oriental Institute) open-access publications, University of Chicago",
+      "url": "https://isac.uchicago.edu/research/publications",
+      "category": "Ancient history",
+      "access": "open",
+      "description": "Hundreds of free scholarly monographs on Egypt, Mesopotamia and the Levant."
+    },
+    {
+      "id": "josephus_perseus",
+      "title": "Josephus, Works (Whiston translation) at Perseus",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0146",
+      "category": "Ancient history",
+      "access": "open",
+      "description": "Antiquities of the Jews and Jewish War, primary sources for first-century Judea."
+    },
+    {
+      "id": "elephantine",
+      "title": "Elephantine papyri (Livius overview with translations)",
+      "url": "https://www.livius.org/sources/content/elephantine-papyri/",
+      "category": "Ancient history",
+      "access": "open",
+      "description": "Fifth-century BCE Jewish community letters from Egypt, including the Passover and temple letters."
+    },
+    {
+      "id": "ccel",
+      "title": "Christian Classics Ethereal Library",
+      "url": "https://www.ccel.org/",
+      "category": "Church history & the Fathers",
+      "access": "open",
+      "description": "The Ante-Nicene and Nicene and Post-Nicene Fathers series and classic theology in full text."
+    },
+    {
+      "id": "newadvent_fathers",
+      "title": "New Advent — Fathers of the Church",
+      "url": "https://www.newadvent.org/fathers/",
+      "category": "Church history & the Fathers",
+      "access": "open",
+      "description": "Searchable English texts of the Church Fathers."
+    },
+    {
+      "id": "early_christian_writings",
+      "title": "Early Christian Writings",
+      "url": "http://www.earlychristianwritings.com/",
+      "category": "Church history & the Fathers",
+      "access": "open",
+      "description": "Index of first- and second-century Christian and related texts with translations and dates."
+    },
+    {
+      "id": "creeds",
+      "title": "Creeds of Christendom (Philip Schaff) at CCEL",
+      "url": "https://www.ccel.org/ccel/schaff/creeds1.html",
+      "category": "Church history & the Fathers",
+      "access": "open",
+      "description": "Texts and history of the ecumenical creeds and confessions."
+    },
+    {
+      "id": "biblicalstudies_uk",
+      "title": "BiblicalStudies.org.uk (Rob Bradshaw)",
+      "url": "https://biblicalstudies.org.uk/",
+      "category": "Theology & commentary",
+      "access": "open",
+      "description": "Thousands of out-of-copyright and permissioned journal articles and books in biblical studies and theology."
+    },
+    {
+      "id": "tyndale_bulletin",
+      "title": "Tyndale Bulletin",
+      "url": "https://tyndalebulletin.org/",
+      "category": "Theology & commentary",
+      "access": "open",
+      "description": "Open-access peer-reviewed journal of biblical and theological scholarship."
+    },
+    {
+      "id": "themelios",
+      "title": "Themelios (The Gospel Coalition)",
+      "url": "https://www.thegospelcoalition.org/themelios/",
+      "category": "Theology & commentary",
+      "access": "open",
+      "description": "Open-access theological journal with extensive book reviews."
+    },
+    {
+      "id": "sep",
+      "title": "Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "description": "Peer-reviewed entries on arguments for God, the problem of evil, miracles, religious epistemology."
+    },
+    {
+      "id": "iep",
+      "title": "Internet Encyclopedia of Philosophy",
+      "url": "https://iep.utm.edu/",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "description": "Peer-reviewed entries on philosophy of religion topics."
+    },
+    {
+      "id": "bibleproject",
+      "title": "BibleProject",
+      "url": "https://bibleproject.com/",
+      "category": "Study & teaching",
+      "access": "open",
+      "description": "Animated overviews of every biblical book and theme, with study notes and reading plans."
+    },
+    {
+      "id": "logos_free",
+      "title": "Faithlife Study Bible (free with Logos basic)",
+      "url": "https://www.logos.com/",
+      "category": "Study & teaching",
+      "access": "free-account",
+      "description": "Study notes and media; the basic edition is free."
+    },
+    {
+      "id": "openbible_geo",
+      "title": "OpenBible.info — Bible Geocoding",
+      "url": "https://www.openbible.info/geo/",
+      "category": "Study & teaching",
+      "access": "open",
+      "description": "Every place named in the Bible with proposed modern locations and confidence."
+    },
+    {
+      "id": "sbl_resources",
+      "title": "Society of Biblical Literature — free resources",
+      "url": "https://www.sbl-site.org/educational/researchtools.aspx",
+      "category": "Study & teaching",
+      "access": "open",
+      "description": "The SBL's curated list of free research tools for biblical studies."
+    },
+    {
+      "id": "internet_archive",
+      "title": "Internet Archive — biblical studies texts",
+      "url": "https://archive.org/",
+      "category": "Study & teaching",
+      "access": "open",
+      "description": "Public-domain lexicons, grammars and commentaries (Gesenius, BDB, Thayer, Keil & Delitzsch)."
+    },
+    {
+      "id": "jstor_open",
+      "title": "JSTOR open-access content",
+      "url": "https://www.jstor.org/open/",
+      "category": "Study & teaching",
+      "access": "catalogue",
+      "description": "Free open-access books and articles; free account gives limited reading of more."
+    }
+  ]
+}

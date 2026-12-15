@@ -1,0 +1,15 @@
+node_modules/
+functions/node_modules/
+dist/
+dist-desktop/
+functions/lib/
+.firebase/
+android/app/build/
+android/.gradle/
+ios/App/Pods/
+*.log
+.DS_Store
+._*
+.env
+.env.*
+!.env.example
