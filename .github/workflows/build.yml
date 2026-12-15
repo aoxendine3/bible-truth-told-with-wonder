@@ -117,7 +117,7 @@ jobs:
         run: |
           npm ci
           npm run build
-          npx cap copy android
+          npx cap sync android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
