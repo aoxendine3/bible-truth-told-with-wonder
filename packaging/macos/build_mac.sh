@@ -16,13 +16,23 @@ echo "=== 1. Building Frontend PWA & Fellowship Backend (v${VERSION}) ==="
 npm run build
 npm --prefix functions run build
 
-echo "=== 2. Assembling macOS .app Bundle ==="
+echo "=== 2. Assembling Self-Contained macOS .app Bundle (Bundled Node.js Runtime) ==="
 rm -rf dist-desktop
-mkdir -p "${APP_BUNDLE}/Contents/MacOS" "${APP_BUNDLE}/Contents/Resources/app-dist" "${APP_BUNDLE}/Contents/Resources/fellowship-server"
+mkdir -p "${APP_BUNDLE}/Contents/MacOS" "${APP_BUNDLE}/Contents/Resources/app-dist" "${APP_BUNDLE}/Contents/Resources/fellowship-server" "${APP_BUNDLE}/Contents/Resources/bin"
 
 cp -R dist/. "${APP_BUNDLE}/Contents/Resources/app-dist/"
 cp -R functions/lib/. "${APP_BUNDLE}/Contents/Resources/fellowship-server/"
 cp packaging/macos/icon.icns "${APP_BUNDLE}/Contents/Resources/icon.icns"
+
+# Bundle the local arm64 Node.js runtime + its @rpath libnode dylib directly inside the .app so users need ZERO host Node install!
+HOST_NODE="$(readlink -f "$(command -v node)")"
+HOST_NODE_LIB="$(dirname "$(dirname "${HOST_NODE}")")/lib"
+mkdir -p "${APP_BUNDLE}/Contents/Resources/lib"
+cp "${HOST_NODE}" "${APP_BUNDLE}/Contents/Resources/bin/node"
+chmod +x "${APP_BUNDLE}/Contents/Resources/bin/node"
+if ls "${HOST_NODE_LIB}"/libnode*.dylib >/dev/null 2>&1; then
+  cp "${HOST_NODE_LIB}"/libnode*.dylib "${APP_BUNDLE}/Contents/Resources/lib/"
+fi
 
 cat > "${APP_BUNDLE}/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -61,15 +71,19 @@ cat > "${APP_BUNDLE}/Contents/MacOS/BibleTruthToldWithWonder" <<'LAUNCHER'
 #!/usr/bin/env bash
 set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy
 
 CONTENTS_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 RES_DIR="${CONTENTS_DIR}/Resources"
 DATA_DIR="${HOME}/Library/Application Support/Bible Truth Told With Wonder"
 mkdir -p "${DATA_DIR}"
 
-NODE_BIN="$(command -v node || true)"
+NODE_BIN="${RES_DIR}/bin/node"
+if [[ ! -x "${NODE_BIN}" ]]; then
+  NODE_BIN="$(command -v node || true)"
+fi
 if [[ -z "${NODE_BIN}" ]]; then
-  osascript -e 'display dialog "Node.js 22+ is required to run the local Fellowship server. Please install Node.js from nodejs.org." buttons {"OK"} default button 1 with icon caution'
+  osascript -e 'display dialog "Embedded Node.js runtime not found." buttons {"OK"} default button 1 with icon caution'
   exit 1
 fi
 

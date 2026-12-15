@@ -10,6 +10,7 @@ import { runTurn, AGENTS, GUARDS, type Generate, type Turn } from "./fellowship.
 import { LIBRARY } from "./guards/citation.js";
 import { LIMITS, checkInput, dayKey } from "./guards/budget.js";
 import { makeSeal, verifyChain, type Seal } from "./guards/notary.js";
+import { runControlledHandoff } from "./guards/controller.js";
 import { gatherScripture, passageContext, evidenceFor, evidenceContext } from "./sources.js";
 
 const PORT = Number(process.env.PORT ?? 8790);
@@ -17,8 +18,15 @@ const OLLAMA = process.env.OLLAMA_URL ?? "http://127.0.0.1:11434";
 export const TIERS = {
   main: process.env.MODEL_MAIN ?? "xoras-golden:latest",
   deep: process.env.MODEL_DEEP ?? "qwen2.5-coder:14b",
+  compact: process.env.MODEL_COMPACT ?? "qwen3:4b",
+  reasoning_mini: process.env.MODEL_REASONING_MINI ?? "phi4-mini",
   fallback: process.env.MODEL_FALLBACK ?? "llama3.2:1b",
 };
+export const RECOMMENDED_QUANTIZED_MODELS = [
+  { id: "qwen3:4b", label: "Qwen 3 4B (Q4_K_M)", sizeGb: 2.6, role: "Primary small quantized scholarly & multilingual model" },
+  { id: "phi4-mini", label: "Phi-4 Mini 3.8B (Q4_K_M)", sizeGb: 2.5, role: "Low-RAM / CPU-only structured reasoning model" },
+  { id: "llama3.2:1b", label: "Llama 3.2 1B (Q4_K_M)", sizeGb: 1.3, role: "Ultra-light instant offline fallback model" },
+];
 const ORIGINS = (process.env.ALLOWED_ORIGINS ?? "https://biblical-research-and-apologia.web.app,https://biblical-research-and-apologia.firebaseapp.com,http://localhost:4173,http://localhost:5173,http://127.0.0.1:8790,http://localhost:8790,capacitor://localhost,http://localhost").split(",");
 const STATIC_DIR = process.env.STATIC_DIR ? resolve(process.env.STATIC_DIR) : null;
 const MIME: Record<string, string> = {
@@ -133,12 +141,20 @@ export const server = createServer(async (req, res) => {
   try {
     if (req.method === "OPTIONS") return send(res, 204, {}, origin);
     if (req.url === "/api/health") return send(res, 200, await health(), origin);
+    if (req.url === "/api/models/recommended") {
+      const h = await health();
+      const installed = Object.values(h.tiers).filter((t) => t.ready).map((t) => t.model);
+      return send(res, 200, {
+        ollama: h.ollama,
+        models: RECOMMENDED_QUANTIZED_MODELS.map((m) => ({ ...m, installed: installed.includes(m.id) })),
+      }, origin);
+    }
     if (req.url === "/api/ledger/verify") {
       const rows = db.prepare("SELECT seal, payload FROM ledger ORDER BY seq").all() as { seal: string; payload: string }[];
       return send(res, 200, { count: rows.length, ...verifyChain(rows.map((r) => JSON.parse(r.seal)), rows.map((r) => JSON.parse(r.payload))) }, origin);
     }
     if (req.url === "/api/ask" && req.method === "POST") {
-      const { question, history = [], specialist, depth = "standard" } = await readJson(req);
+      const { question, history = [], specialist, depth = "standard", translation, lens, backendMode = "auto", preferredModel } = await readJson(req);
       const bad = checkInput(question, history);
       if (bad) return send(res, 400, { error: bad }, origin);
       const ip = (req.headers["cf-connecting-ip"] ?? req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "local").toString().split(",")[0];
@@ -152,21 +168,60 @@ export const server = createServer(async (req, res) => {
               .filter((t: any) => t && (t.role === "user" || t.role === "model") && typeof t.text === "string")
               .map((t: any) => ({ role: t.role, text: t.text.slice(0, 8000) }));
             const passages = await gatherScripture(question);
-            const tier = depth === "deep" ? "deep" : depth === "brief" ? "main" : pickTier(question);
-            const style = depth === "brief" ? "\n\n[Reader preference: answer briefly, in at most three short paragraphs.]" : depth === "deep" ? "\n\n[Reader preference: answer in depth, with full reasoning and sources.]" : "";
-            const order = tier === "deep" ? [TIERS.deep, TIERS.main, TIERS.fallback] : [TIERS.main, TIERS.fallback];
+            const tier = depth === "deep" ? "deep" : depth === "brief" ? "compact" : pickTier(question);
+            const prefLines: string[] = [];
+            if (depth === "brief") prefLines.push("Answer briefly, in at most three short paragraphs.");
+            if (depth === "deep") prefLines.push("Answer in depth, with full reasoning and sources.");
+            if (typeof translation === "string" && translation.trim()) prefLines.push(`Preferred Bible translation: ${translation.trim()}.`);
+            if (typeof lens === "string" && lens.trim() && lens !== "balanced") prefLines.push(`Hermeneutical lens requested: ${lens.trim()} (still represent other scholarly views fairly).`);
+            const style = prefLines.length ? `\n\n[Reader preferences: ${prefLines.join(" ")}]` : "";
+            const baseOrder = tier === "deep"
+              ? [TIERS.deep, TIERS.main, TIERS.compact, TIERS.reasoning_mini, TIERS.fallback]
+              : [TIERS.compact, TIERS.reasoning_mini, TIERS.main, TIERS.fallback];
+            const order = typeof preferredModel === "string" && preferredModel.trim()
+              ? [preferredModel.trim(), ...baseOrder.filter((m) => m !== preferredModel.trim())]
+              : baseOrder;
             const facts = evidenceFor(question);
             const asked = question + style + passageContext(passages) + evidenceContext(facts);
+            const rawSourceIds = [...new Set([...passages.map((p) => p.source), ...facts.map((f) => f.source)])];
             const used: string[] = [];
-            let turn;
-            try { turn = await runTurn(makeGenerate(order, used), asked, clean, specialist); }
-            catch {
-              turn = { answer: offlineAnswer(question, passages), route: { keys: [], reason: "models offline" }, sections: [],
-                       guards: { problems: [], citations: { cited: [] }, scripture: { refs: passages } }, trace: ["All models unavailable; guard-only answer"], tokens: 0 };
+            let turn: any;
+            let handoff: any = null;
+            if (backendMode === "offline") {
+              turn = { answer: offlineAnswer(question, passages), route: { keys: [], reason: "offline guard-only mode selected" }, sections: [],
+                       guards: { problems: [], citations: { cited: [] }, scripture: { refs: passages } }, trace: ["Reader selected offline guard-only mode"], tokens: 0 };
+            } else {
+              try {
+                let latestTurn: any = null;
+                handoff = await runControlledHandoff({
+                  originalRequest: question,
+                  rawSources: rawSourceIds,
+                  maxAttempts: 2,
+                  researchFn: async (_attempt, rejection) => {
+                    const promptWithRejection = rejection
+                      ? `${asked}\n\n[INFORMED REJECTION PACKAGE — ADDRESS EVERY ITEM]\nExplanation: ${rejection.rejectionExplanation}\nEvidence: ${rejection.rejectionEvidence.join("; ")}\nAssignment: ${rejection.nextResearchAssignment}`
+                      : asked;
+                    latestTurn = await runTurn(makeGenerate(order, used), promptWithRejection, clean, specialist);
+                    return latestTurn.answer;
+                  },
+                });
+                turn = latestTurn;
+                turn.trace = [...(turn.trace ?? []), `Controller: ${handoff.status} after ${handoff.attempts.length} run(s)`];
+              } catch {
+                turn = { answer: offlineAnswer(question, passages), route: { keys: [], reason: "models offline" }, sections: [],
+                         guards: { problems: [], citations: { cited: [] }, scripture: { refs: passages } }, trace: ["All models unavailable; guard-only answer"], tokens: 0 };
+              }
             }
             const models = [...new Set(used)];
-            const s = seal({ question, answer: turn.answer, route: turn.route.keys, guardProblems: turn.guards.problems, models, tier });
-            resolve({ ...turn, tier, models, retrieved: passages.map((p) => p.ref), evidence: facts.map((f) => f.name), seal: { seq: s.seq, hash: s.hash, at: s.at } });
+            const s = seal({
+              question, answer: turn.answer, route: turn.route.keys, guardProblems: turn.guards.problems,
+              models, tier, handoffStatus: handoff?.status ?? "OFFLINE_FALLBACK", attempts: handoff?.attempts?.length ?? 0,
+            });
+            resolve({
+              ...turn, tier, models, retrieved: passages.map((p) => p.ref), evidence: facts.map((f) => f.name),
+              handoff: handoff ? { status: handoff.status, attempts: handoff.attempts.length, honestReport: handoff.honestReport } : null,
+              seal: { seq: s.seq, hash: s.hash, at: s.at },
+            });
           } catch (e) { reject(e); }
         });
       });

@@ -3,6 +3,11 @@ import { Mic, MicOff, Settings2, Square, Volume2, X } from 'lucide-react';
 import type { Depth } from './fellowshipClient';
 
 // ------------------------------------------------------------------ prefs
+export type Translation = 'WEB' | 'KJV' | 'ESV' | 'NET' | 'SBLGNT/OSHB';
+export type Lens = 'balanced' | 'historical-grammatical' | 'patristic' | 'reformed' | 'catholic' | 'jewish-tanakh';
+export type BackendMode = 'auto' | 'offline';
+export type CitationFormat = 'markdown' | 'sbl' | 'chicago' | 'bibtex';
+
 export interface Prefs {
   textSize: 0 | 1 | 2 | 3;
   highContrast: boolean;
@@ -13,10 +18,16 @@ export interface Prefs {
   rate: number;
   pitch: number;
   depth: Depth;
+  translation: Translation;
+  lens: Lens;
+  backendMode: BackendMode;
+  preferredModel: string;
+  citationFormat: CitationFormat;
 }
 const DEFAULTS: Prefs = {
   textSize: 0, highContrast: false, readableFont: false, reduceMotion: false,
   autoRead: false, voiceURI: '', rate: 1, pitch: 1, depth: 'standard',
+  translation: 'WEB', lens: 'balanced', backendMode: 'auto', preferredModel: '', citationFormat: 'sbl',
 };
 const KEY = 'btw-prefs-v1';
 
@@ -263,6 +274,63 @@ export function SettingsPanel({ open, onClose, prefs, update, speaker, isDark }:
               </p>
             </>
           )}
+        </section>
+
+        <section className="space-y-3">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">Scholarship &amp; AI Engine</h3>
+          <label className="block text-sm">
+            <span className="font-medium">Preferred Bible translation</span>
+            <select value={prefs.translation} onChange={(e) => update({ translation: e.target.value as Translation })}
+              className={`mt-1 w-full rounded-lg border px-3 py-2 text-sm ${isDark ? 'bg-[#0d111c] border-slate-700' : 'bg-white border-[#8B5E34]/30'}`}>
+              <option value="WEB">World English Bible (WEB · open)</option>
+              <option value="KJV">King James Version (KJV · open)</option>
+              <option value="NET">NET Bible (Translators&apos; Notes)</option>
+              <option value="ESV">English Standard Version (ESV)</option>
+              <option value="SBLGNT/OSHB">Original Languages (SBLGNT / Hebrew OSHB)</option>
+            </select>
+          </label>
+          <label className="block text-sm">
+            <span className="font-medium">Hermeneutical lens</span>
+            <select value={prefs.lens} onChange={(e) => update({ lens: e.target.value as Lens })}
+              className={`mt-1 w-full rounded-lg border px-3 py-2 text-sm ${isDark ? 'bg-[#0d111c] border-slate-700' : 'bg-white border-[#8B5E34]/30'}`}>
+              <option value="balanced">Balanced scholarly consensus (default)</option>
+              <option value="historical-grammatical">Historical-Grammatical</option>
+              <option value="patristic">Patristic &amp; Early Church</option>
+              <option value="reformed">Reformed / Systematic</option>
+              <option value="catholic">Catholic / Deuterocanon-inclusive</option>
+              <option value="jewish-tanakh">Second Temple &amp; Jewish Tanakh context</option>
+            </select>
+          </label>
+          <label className="block text-sm">
+            <span className="font-medium">AI engine &amp; privacy mode</span>
+            <select value={prefs.backendMode} onChange={(e) => update({ backendMode: e.target.value as BackendMode })}
+              className={`mt-1 w-full rounded-lg border px-3 py-2 text-sm ${isDark ? 'bg-[#0d111c] border-slate-700' : 'bg-white border-[#8B5E34]/30'}`}>
+              <option value="auto">Local Quantized AI (Ollama on device) + Guards</option>
+              <option value="offline">Strict Offline Guard-Only (zero model inference)</option>
+            </select>
+          </label>
+          <label className="block text-sm">
+            <span className="font-medium">Preferred local quantized model</span>
+            <select value={prefs.preferredModel} onChange={(e) => update({ preferredModel: e.target.value })}
+              className={`mt-1 w-full rounded-lg border px-3 py-2 text-sm ${isDark ? 'bg-[#0d111c] border-slate-700' : 'bg-white border-[#8B5E34]/30'}`}>
+              <option value="">Automatic tier selection (recommended)</option>
+              <option value="qwen3:4b">Qwen 3 4B (Q4_K_M · ~2.6 GB · multilingual &amp; citations)</option>
+              <option value="phi4-mini">Phi-4 Mini 3.8B (Q4_K_M · ~2.5 GB · low-RAM reasoning)</option>
+              <option value="llama3.2:1b">Llama 3.2 1B (Q4_K_M · ~1.3 GB · ultra-light instant)</option>
+              <option value="xoras-golden:latest">XORAS Golden (4.7 GB · local council)</option>
+              <option value="qwen2.5-coder:14b">Qwen 2.5 14B (9.0 GB · deep reasoning)</option>
+            </select>
+          </label>
+          <label className="block text-sm">
+            <span className="font-medium">Citation export style</span>
+            <select value={prefs.citationFormat} onChange={(e) => update({ citationFormat: e.target.value as CitationFormat })}
+              className={`mt-1 w-full rounded-lg border px-3 py-2 text-sm ${isDark ? 'bg-[#0d111c] border-slate-700' : 'bg-white border-[#8B5E34]/30'}`}>
+              <option value="sbl">SBL Handbook of Style (biblical studies)</option>
+              <option value="chicago">Chicago Notes &amp; Bibliography</option>
+              <option value="bibtex">BibTeX (.bib)</option>
+              <option value="markdown">Markdown ([L:id])</option>
+            </select>
+          </label>
         </section>
 
         <button className={chip(false)} onClick={() => update({ ...DEFAULTS })}>Restore defaults</button>

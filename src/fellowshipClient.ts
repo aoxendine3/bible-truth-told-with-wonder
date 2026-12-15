@@ -34,13 +34,26 @@ export async function fellowshipHealth(): Promise<Health | null> {
 
 export class FellowshipError extends Error { constructor(msg: string, public limited = false) { super(msg); } }
 
-export async function askFellowship(question: string, history: { role: string; text: string }[], specialist?: string, depth: Depth = 'standard'): Promise<FellowshipAnswer> {
+export interface AskOptions {
+  translation?: string;
+  lens?: string;
+  backendMode?: 'auto' | 'offline';
+  preferredModel?: string;
+}
+
+export async function askFellowship(
+  question: string,
+  history: { role: string; text: string }[],
+  specialist?: string,
+  depth: Depth = 'standard',
+  opts: AskOptions = {},
+): Promise<FellowshipAnswer> {
   const clean = history.filter((m) => m.role === 'user' || m.role === 'model').map((m) => ({ role: m.role, text: m.text }));
   let r: Response;
   try {
     r = await fetch(`${await endpoint()}/api/ask`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ question, history: clean, specialist, depth }),
+      body: JSON.stringify({ question, history: clean, specialist, depth, ...opts }),
       signal: AbortSignal.timeout(600_000),
     });
   } catch {

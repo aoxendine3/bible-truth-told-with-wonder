@@ -568,8 +568,8 @@ ${modeDirectives[chatMode] || modeDirectives.exegesis}`;
 // the others let the Senior Research Fellow route by the question.
 const MODE_SPECIALIST = { archaeology: 'archaeology', debate: 'apologetics' };
 
-async function callFellowship(userPrompt, history, chatMode, depth) {
-  return askFellowship(userPrompt, history, MODE_SPECIALIST[chatMode], depth);
+async function callFellowship(userPrompt, history, chatMode, depth, opts = {}) {
+  return askFellowship(userPrompt, history, MODE_SPECIALIST[chatMode], depth, opts);
 }
 
 // ============================================================================

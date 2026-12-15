@@ -377,6 +377,310 @@
       "category": "Study & teaching",
       "access": "catalogue",
       "description": "Free open-access books and articles; free account gives limited reading of more."
+    },
+    {
+      "id": "reasonablefaith",
+      "title": "Reasonable Faith (William Lane Craig)",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://www.reasonablefaith.org/",
+      "description": "Scholarly articles, debates, and Q&A on philosophical theology, cosmology, and the historical resurrection."
+    },
+    {
+      "id": "sep_religion",
+      "title": "Stanford Encyclopedia of Philosophy — Philosophy of Religion",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://plato.stanford.edu/entries/philosophy-religion/",
+      "description": "Peer-reviewed academic overview of arguments for and against theism, evil, miracles, and religious epistemology."
+    },
+    {
+      "id": "iep_religion",
+      "title": "Internet Encyclopedia of Philosophy — Philosophy of Religion",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://iep.utm.edu/religion/",
+      "description": "Peer-reviewed open encyclopedia covering cosmological, teleological, moral, and ontological arguments."
+    },
+    {
+      "id": "garyhabermas",
+      "title": "Gary Habermas — Minimal Facts & Resurrection Research",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://www.garyhabermas.com/",
+      "description": "Primary articles and bibliographic surveys on historical resurrection scholarship and the minimal-facts approach."
+    },
+    {
+      "id": "biologos",
+      "title": "BioLogos — Science & Christian Faith",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://biologos.org/",
+      "description": "Articles by scientists and biblical scholars exploring Genesis, cosmology, evolution, and Scripture."
+    },
+    {
+      "id": "faraday_cambridge",
+      "title": "Faraday Institute for Science and Religion (Cambridge)",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://www.faraday.cam.ac.uk/",
+      "description": "Open lectures and papers from Cambridge researchers on science, theology, and human origins."
+    },
+    {
+      "id": "bethinking",
+      "title": "bethinking.org (UCCF Apologetics Library)",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://www.bethinking.org/",
+      "description": "Curated academic lectures and essays on the reliability of the Gospels, history, and worldview questions."
+    },
+    {
+      "id": "apologetics315",
+      "title": "Apologetics 315 Audio & Essay Archive",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://apologetics315.com/",
+      "description": "Archive of debates, book reviews, and interviews with Christian philosophers and historians."
+    },
+    {
+      "id": "capturingchristianity",
+      "title": "Capturing Christianity Scholar Interviews",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://capturingchristianity.com/",
+      "description": "Long-form scholarly dialogues with New Testament historians, philosophers, and critics."
+    },
+    {
+      "id": "veritas_forum",
+      "title": "The Veritas Forum Archive",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://www.veritas.org/",
+      "description": "University dialogues between Christian, secular, and other scholars at Harvard, MIT, Oxford, and Stanford."
+    },
+    {
+      "id": "cslewis_institute",
+      "title": "C.S. Lewis Institute Study Library",
+      "category": "Apologetics & philosophy of religion",
+      "access": "open",
+      "url": "https://www.cslewisinstitute.org/",
+      "description": "Open essays, study guides, and lectures on Christian thought, ethics, and apologetics."
+    },
+    {
+      "id": "philpapers_rel",
+      "title": "PhilPapers — Philosophy of Religion Index",
+      "category": "Apologetics & philosophy of religion",
+      "access": "catalogue",
+      "url": "https://philpapers.org/browse/philosophy-of-religion",
+      "description": "Comprehensive academic index of journal articles and monographs in philosophy of religion."
+    },
+    {
+      "id": "thegospelcoalition_commentary",
+      "title": "TGC Free Online Bible Commentary",
+      "category": "Theology & commentary",
+      "access": "open",
+      "url": "https://www.thegospelcoalition.org/commentary/",
+      "description": "Verse-by-verse scholarly commentary across Old and New Testament books by seminary faculty."
+    },
+    {
+      "id": "soniclight",
+      "title": "Dr. Thomas Constable's Expository Notes",
+      "category": "Theology & commentary",
+      "access": "open",
+      "url": "https://planobiblechapel.org/constable-notes/",
+      "description": "Complete 66-book expository commentary freely downloadable with extensive scholarly footnotes."
+    },
+    {
+      "id": "monergism",
+      "title": "Monergism Historical & Systematic Theology Library",
+      "category": "Theology & commentary",
+      "access": "open",
+      "url": "https://www.monergism.com/",
+      "description": "Thousands of free classic treatises, confessions, and systematic theology resources."
+    },
+    {
+      "id": "st_andrews_encyclopaedia",
+      "title": "St Andrews Encyclopaedia of Theology",
+      "category": "Theology & commentary",
+      "access": "open",
+      "url": "https://www.saet.ac.uk/",
+      "description": "Open-access, peer-reviewed academic encyclopedia of theology hosted by the University of St Andrews."
+    },
+    {
+      "id": "ntwrightpage",
+      "title": "N.T. Wright Page — Academic Articles",
+      "category": "Theology & commentary",
+      "access": "open",
+      "url": "https://ntwrightpage.com/",
+      "description": "Open scholarly papers on Paul, Second Temple Judaism, Jesus, and New Testament theology."
+    },
+    {
+      "id": "preceptaustin",
+      "title": "Precept Austin Verse-by-Verse Study Compendium",
+      "category": "Theology & commentary",
+      "access": "open",
+      "url": "https://www.preceptaustin.org/",
+      "description": "Exhaustive verse-by-verse word studies, cross-references, and curated commentary excerpts."
+    },
+    {
+      "id": "studylight",
+      "title": "StudyLight Commentaries & Lexicons",
+      "category": "Theology & commentary",
+      "access": "open",
+      "url": "https://www.studylight.org/",
+      "description": "Free access to over 100 historical and critical Bible commentaries, dictionaries, and concordances."
+    },
+    {
+      "id": "earlychristianwritings",
+      "title": "Early Christian Writings (1st–3rd Century Corpus)",
+      "category": "Church history & the Fathers",
+      "access": "open",
+      "url": "https://www.earlychristianwritings.com/",
+      "description": "Chronological open archive of New Testament, Apostolic Fathers, Apologists, and apocryphal texts with scholarly dating notes."
+    },
+    {
+      "id": "tertullian_org",
+      "title": "The Tertullian Project & Patristic Texts",
+      "category": "Church history & the Fathers",
+      "access": "open",
+      "url": "https://www.tertullian.org/",
+      "description": "Open translations and manuscript notes for Tertullian, Eusebius, and patristic historical chronicles."
+    },
+    {
+      "id": "fourthcentury",
+      "title": "Fourth Century Christianity (Wisconsin Lutheran College)",
+      "category": "Church history & the Fathers",
+      "access": "open",
+      "url": "https://www.fourthcentury.com/",
+      "description": "Primary documents, creeds, and council records from Nicaea (325) through Constantinople (381)."
+    },
+    {
+      "id": "catenabible",
+      "title": "Catena Bible — Patristic Verse-by-Verse Commentary",
+      "category": "Church history & the Fathers",
+      "access": "open",
+      "url": "https://catenabible.com/",
+      "description": "Maps Early Church Father quotes directly to individual Bible verses across Eastern and Western traditions."
+    },
+    {
+      "id": "creeds_net",
+      "title": "Creeds of Christendom (Historic Confessions)",
+      "category": "Church history & the Fathers",
+      "access": "open",
+      "url": "https://www.creeds.net/",
+      "description": "Full texts of ecumenical creeds (Apostles', Nicene, Chalcedonian, Athanasian) and Reformation confessions."
+    },
+    {
+      "id": "leon_levy_dss",
+      "title": "Leon Levy Dead Sea Scrolls Digital Library (IAA)",
+      "category": "Manuscripts & textual criticism",
+      "access": "open",
+      "url": "https://www.deadseascrolls.org.il/",
+      "description": "Israel Antiquities Authority multispectral imaging of thousands of Qumran manuscript fragments."
+    },
+    {
+      "id": "ntvmr_muenster",
+      "title": "NT.VMR (Institut für Neutestamentliche Textforschung, Münster)",
+      "category": "Manuscripts & textual criticism",
+      "access": "open",
+      "url": "https://ntvmr.uni-muenster.de/",
+      "description": "Official Kurzgefasste Liste and virtual manuscript room behind the Nestle-Aland critical Greek New Testament."
+    },
+    {
+      "id": "bibleplaces",
+      "title": "BiblePlaces — Historical Geography & Sites",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "url": "https://www.bibleplaces.com/",
+      "description": "Photographic and archaeological profiles of biblical sites across Israel, Jordan, Egypt, Greece, and Turkey."
+    },
+    {
+      "id": "iaa_excavations",
+      "title": "Hadashot Arkheologiyot (Israel Antiquities Authority)",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "url": "https://www.hadashot-esi.org.il/",
+      "description": "Official open-access preliminary excavation reports from archaeological digs across Israel."
+    },
+    {
+      "id": "asor_open",
+      "title": "American Society of Overseas Research (ASOR) Open Resources",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "url": "https://www.asor.org/",
+      "description": "Peer-reviewed Near Eastern archaeology publications, ANE Today essays, and fieldwork reports."
+    },
+    {
+      "id": "oracc_penn",
+      "title": "ORACC (Open Richly Annotated Cuneiform Corpus — UPenn)",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "url": "http://oracc.museum.upenn.edu/",
+      "description": "Open scholarly editions of Assyrian and Babylonian royal inscriptions (Sennacherib, Shalmaneser, Nebuchadnezzar)."
+    },
+    {
+      "id": "british_museum_ane",
+      "title": "British Museum — Middle East & Biblical Collection",
+      "category": "Archaeology & inscriptions",
+      "access": "open",
+      "url": "https://www.britishmuseum.org/collection",
+      "description": "Searchable museum records for the Cyrus Cylinder, Nabonidus Cylinders, Taylor Prism, Black Obelisk, and Lachish Reliefs."
+    },
+    {
+      "id": "septuagint_net",
+      "title": "NETS — New English Translation of the Septuagint",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "url": "https://ccat.sas.upenn.edu/nets/edition/",
+      "description": "Scholarly English translation of the ancient Greek Old Testament (LXX) hosted by the University of Pennsylvania."
+    },
+    {
+      "id": "perseus_tufts",
+      "title": "Perseus Digital Library (Tufts University — Greek & Latin)",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "url": "https://www.perseus.tufts.edu/",
+      "description": "Open morphological analyzer, LSJ Greek lexicon, Josephus, Philo, and classical Greek/Latin parallel texts."
+    },
+    {
+      "id": "academic_bible",
+      "title": "Die Bibel — Scholarly Editions (German Bible Society)",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "url": "https://www.die-bibel.de/en/bible",
+      "description": "Open access to Nestle-Aland 28, Biblia Hebraica Stuttgartensia, Rahlfs Septuagint, and Vulgate texts."
+    },
+    {
+      "id": "cal_aramaic",
+      "title": "Comprehensive Aramaic Lexicon (Hebrew Union College)",
+      "category": "Bible texts & languages",
+      "access": "open",
+      "url": "https://cal.huc.edu/",
+      "description": "Authoritative academic lexicon and corpus for Biblical Aramaic (Daniel, Ezra), Targums, and Syriac."
+    },
+    {
+      "id": "biblicaltraining",
+      "title": "BiblicalTraining.org — Free Seminary Courses",
+      "category": "Study & teaching",
+      "access": "open",
+      "url": "https://www.biblicaltraining.org/",
+      "description": "Full seminary-level audio and video courses by leading scholars (Mounce, Waltke, Bock, Stein) free of charge."
+    },
+    {
+      "id": "yale_open_bible",
+      "title": "Open Yale Courses — Hebrew Bible & New Testament",
+      "category": "Study & teaching",
+      "access": "open",
+      "url": "https://oyc.yale.edu/religious-studies",
+      "description": "Complete university lecture series (Christine Hayes, Dale Martin) on historical-critical biblical studies."
+    },
+    {
+      "id": "rts_mobile_ed",
+      "title": "Reformed Theological Seminary — Free Seminary Lectures",
+      "category": "Study & teaching",
+      "access": "open",
+      "url": "https://rts.edu/resources/",
+      "description": "Full accredited seminary lecture courses on Old Testament, New Testament, apologetics, and church history."
     }
   ]
 }
