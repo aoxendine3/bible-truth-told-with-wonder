@@ -3,6 +3,7 @@ import { askFellowship } from './fellowshipClient';
 import { LibraryView } from './Library';
 import { TopicalRibbon } from './TopicalRibbon';
 import { FloatingFellowshipBar } from './FloatingFellowshipBar';
+import { BibleCodex } from './BibleCodex';
 import { usePrefs, useSpeaker, ListenButton, MicButton, SettingsButton, SettingsPanel } from './Preferences';
 import {
   BookOpen,
@@ -690,13 +691,6 @@ const ScholarlyMarkdown = ({ text, isDark }) => {
         }
         return <p key={idx}>{formatInline(line)}</p>;
       })}
-      <FloatingFellowshipBar
-        isDark={isDark}
-        isGenerating={isGenerating}
-        selectedSpecialist={selectedSpecialist}
-        onSelectSpecialist={setSelectedSpecialist}
-        onAsk={(prompt, specialist) => handleRunQuery(prompt, null, null, specialist || null)}
-      />
     </div>
   );
 };
@@ -747,6 +741,22 @@ function detectVisualFocus(text) {
 // MAIN APPLICATION COMPONENT
 // ============================================================================
 
+interface ChatMessage {
+  id: string;
+  role: string;
+  mode: string;
+  timestamp: string;
+  text: string;
+  visualRef?: { type: string; id: string };
+  fellowship?: {
+    names: string[];
+    problems: string[];
+    cited: number;
+    refs: number;
+    seal: { seq: number; hash: string };
+  };
+}
+
 export default function App() {
   // Theme: 'dark' = Codex Obsidian, 'light' = Vellum Parchment
   const [isDark, setIsDark] = useState(true);
@@ -762,7 +772,7 @@ export default function App() {
   const [selectedSpecialist, setSelectedSpecialist] = useState('');
   const [queryInput, setQueryInput] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
-  const [messages, setMessages] = useState([
+  const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'init-welcome',
       role: 'model',
@@ -1110,6 +1120,7 @@ Choose a multi-topic starter prompt below or enter any biblical passage, artifac
         <nav className="max-w-[1440px] mx-auto px-4 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {[
             { id: 'workbench', label: 'Research Chat & Evidence Stage', icon: Sparkles },
+            { id: 'bible', label: 'Open Bible Codex', icon: BookOpen },
             { id: 'atlas', label: 'Canonical & Archaeological Atlas', icon: Clock },
             { id: 'paleography', label: 'Paleography & Inscription Lab', icon: Scroll },
             { id: 'debates', label: 'Forensic & Debate Comparator', icon: Scale },
@@ -2095,6 +2106,16 @@ Choose a multi-topic starter prompt below or enter any biblical passage, artifac
         {/* ------------------------------------------------------------------ */}
         {/* VIEW 5: RESEARCH NOTEBOOK & YOUTUBE CREATOR STORYBOARD             */}
         {/* ------------------------------------------------------------------ */}
+        {activeView === 'bible' && (
+          <BibleCodex
+            isDark={isDark}
+            onAskFellowship={(prompt) => {
+              setActiveView('workbench');
+              setQueryInput(prompt);
+            }}
+          />
+        )}
+
         {activeView === 'library' && (
           <LibraryView
             isDark={isDark}

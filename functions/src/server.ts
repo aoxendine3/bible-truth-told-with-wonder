@@ -78,7 +78,7 @@ async function ollama(model: string, system: string, contents: Turn[], maxTokens
     signal: AbortSignal.timeout(240_000),
     body: JSON.stringify({
       model, stream: false, keep_alive: "30m",
-      options: { num_predict: maxTokens, num_ctx: 8192 },
+      options: { num_predict: maxTokens, num_ctx: 4096 },
       messages: [{ role: "system", content: system },
         ...contents.map((t) => ({ role: t.role === "model" ? "assistant" : "user", content: t.text }))],
     }),
@@ -177,7 +177,7 @@ export const server = createServer(async (req, res) => {
             const style = prefLines.length ? `\n\n[Reader preferences: ${prefLines.join(" ")}]` : "";
             const baseOrder = tier === "deep"
               ? [TIERS.deep, TIERS.main, TIERS.compact, TIERS.reasoning_mini, TIERS.fallback]
-              : [TIERS.compact, TIERS.reasoning_mini, TIERS.main, TIERS.fallback];
+              : [TIERS.main, TIERS.compact, TIERS.reasoning_mini, TIERS.fallback];
             const order = typeof preferredModel === "string" && preferredModel.trim()
               ? [preferredModel.trim(), ...baseOrder.filter((m) => m !== preferredModel.trim())]
               : baseOrder;
