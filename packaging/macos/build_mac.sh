@@ -23,6 +23,8 @@ mkdir -p "${APP_BUNDLE}/Contents/MacOS" "${APP_BUNDLE}/Contents/Resources/app-di
 cp -R dist/. "${APP_BUNDLE}/Contents/Resources/app-dist/"
 cp -R functions/lib/. "${APP_BUNDLE}/Contents/Resources/fellowship-server/"
 cp packaging/macos/icon.icns "${APP_BUNDLE}/Contents/Resources/icon.icns"
+cp packaging/macos/dock_host.py "${APP_BUNDLE}/Contents/Resources/dock_host.py"
+chmod +x "${APP_BUNDLE}/Contents/Resources/dock_host.py"
 
 # Bundle the local arm64 Node.js runtime + its @rpath libnode dylib directly inside the .app so users need ZERO host Node install!
 HOST_NODE="$(readlink -f "$(command -v node)")"
@@ -92,29 +94,16 @@ if lsof -iTCP:${PORT} -sTCP:LISTEN >/dev/null 2>&1; then
   PORT=8791
 fi
 
-export PORT
-export STATIC_DIR="${RES_DIR}/app-dist"
-export DATA_DIR
-export ALLOWED_ORIGINS="http://127.0.0.1:${PORT},http://localhost:${PORT}"
+export BTWW_RES_DIR="${RES_DIR}"
+export BTWW_DATA_DIR="${DATA_DIR}"
+export BTWW_PORT="${PORT}"
+export BTWW_NODE_BIN="${NODE_BIN}"
 
-"${NODE_BIN}" "${RES_DIR}/fellowship-server/server.js" >>"${DATA_DIR}/fellowship.log" 2>&1 &
-SERVER_PID=$!
-
-for _ in $(seq 1 40); do
-  if curl -fsS "http://127.0.0.1:${PORT}/api/health" >/dev/null 2>&1; then
-    break
-  fi
-  sleep 0.15
-done
-
-URL="http://127.0.0.1:${PORT}/"
-if [[ -d "/Applications/Google Chrome.app" ]]; then
-  open -na "Google Chrome" --args --app="${URL}"
-elif [[ -d "/Applications/Brave Browser.app" ]]; then
-  open -na "Brave Browser" --args --app="${URL}"
-else
-  open "${URL}"
+PY_BIN="/usr/bin/python3"
+if [[ ! -x "${PY_BIN}" ]]; then
+  PY_BIN="$(command -v python3 || true)"
 fi
+exec "${PY_BIN}" "${RES_DIR}/dock_host.py"
 LAUNCHER
 chmod +x "${APP_BUNDLE}/Contents/MacOS/BibleTruthToldWithWonder"
 
@@ -129,5 +118,6 @@ cp -R "${APP_BUNDLE}" "${STAGE}/"
 ln -s /Applications "${STAGE}/Applications"
 hdiutil create -volname "${APP_NAME}" -srcfolder "${STAGE}" -ov -format UDZO "${DMG_PATH}" >/dev/null
 hdiutil verify "${DMG_PATH}" >/dev/null
-shasum -a 256 "${DMG_PATH}" | tee "${DMG_PATH}.sha256"
+(cd dist-desktop && shasum -a 256 "$(basename "${DMG_PATH}")" > "$(basename "${DMG_PATH}").sha256")
+cat "${DMG_PATH}.sha256"
 echo "Built and verified ${DMG_PATH}"

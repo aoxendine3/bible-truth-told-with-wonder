@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { askFellowship } from './fellowshipClient';
 import { LibraryView } from './Library';
+import { TopicalRibbon } from './TopicalRibbon';
 import { usePrefs, useSpeaker, ListenButton, MicButton, SettingsButton, SettingsPanel } from './Preferences';
 import {
   BookOpen,
@@ -1020,7 +1021,7 @@ Choose a multi-topic starter prompt below or enter any biblical passage, artifac
                       : 'bg-[#7C3F11]/10 text-[#7C3F11] border-[#7C3F11]/25'
                   }`}
                 >
-                  <ShieldCheck className="w-3 h-3" /> Genesis–Revelation • 44-Source Corpus
+                  <ShieldCheck className="w-3 h-3" /> Genesis–Revelation • 85-Source Corpus
                 </span>
               </div>
               <p className={`text-xs ${ui.muted}`}>
@@ -1120,6 +1121,16 @@ Choose a multi-topic starter prompt below or enter any biblical passage, artifac
       {/* MAIN WORKSPACE CONTENT                                               */}
       {/* ==================================================================== */}
       <main id="main-content" tabIndex={-1} className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5">
+        {activeView === 'workbench' && (
+          <TopicalRibbon
+            isDark={isDark}
+            onOpenLibrary={() => setActiveView('library')}
+            onSelectTopic={(topic) => {
+              setChatMode(topic.mode);
+              setInputText(topic.prompt);
+            }}
+          />
+        )}
         {/* ------------------------------------------------------------------ */}
         {/* VIEW 1: SPLIT-PANE RESEARCH CHAT + LIVE VISUAL EVIDENCE STAGE      */}
         {/* ------------------------------------------------------------------ */}
