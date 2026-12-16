@@ -1,12 +1,12 @@
 const CACHE_NAME = 'truth-and-wonder-v1';
 const APP_SHELL = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest',
-  '/icon.svg',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/apple-touch-icon.png',
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -25,7 +25,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.pathname.startsWith('/api/') || url.pathname === '/fellowship.json') {
+  if (event.request.method !== 'GET' || url.pathname.includes('/api/') || url.pathname.endsWith('/fellowship.json')) {
     return;
   }
   event.respondWith(
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
           }
           return resp;
         })
-        .catch(() => cached || caches.match('/index.html')),
+        .catch(() => cached || caches.match('./index.html')),
     ),
   );
 });
