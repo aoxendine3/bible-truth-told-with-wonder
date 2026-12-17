@@ -24,10 +24,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Check static site before publishing
+      - name: Check static site & run XORAS Sentry before publishing
         run: |
           test -f site/index.html
           test -f site/app/index.html
+          test -f site/assets/og-card.png
+          npx --yes xoras-sentry@2.0.0 . --secrets-only
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v5.0.0
         with:
