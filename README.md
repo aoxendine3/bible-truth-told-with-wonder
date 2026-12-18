@@ -1,8 +1,4 @@
-# Bible Truth Told With Wonder (`PUBLIC FRONT-FACING STOREFRONT & RELEASES REPO`)
-
-> **Repository Role:** **`[PUBLIC — FRONT-FACING SITE & INSTALLER RELEASES]`** (`aoxendine3/bible-truth-told-with-wonder`)
-> - **Local Path:** `~/Developer/bible-truth-told-with-wonder-public`
-> - **Companion Private Backend & Source Repo:** `aoxendine3/bible-truth-told-with-wonder-app` (`~/Developer/bible-truth-told-with-wonder`)
+# Bible Truth Told With Wonder
 
 Scripture, archaeology, paleography, and apologetics research workbench — with an **Open Bible Codex** (66 books, 8 open translations, side-by-side comparison, concordance search, marginalia, and aged parchment / candlelit scriptorium modes) and a local-first 10-specialist Research Fellowship.
 
