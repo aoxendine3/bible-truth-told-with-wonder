@@ -9,3 +9,7 @@ Scripture, archaeology, paleography, and apologetics research workbench — with
 - **Android (`APK`) & iOS:** Capacitor 7 mobile builds.
 
 This public repository holds the front-facing landing page (`site/`) and release installers only. All application, Fellowship engine, guard, and Notary source code lives in the private backend repository. Proprietary software; all rights reserved.
+
+## Licensing
+
+The app and this website are proprietary; all rights reserved. See [`LICENSE`](LICENSE). The app is free to download and use. Bible translations and cross-references keep their own terms (public domain, CC0 and CC BY), credited in [`LICENSE`](LICENSE) and on the website.
