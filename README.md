@@ -17,4 +17,18 @@ A local-first Scripture, archaeology, paleography, and apologetics research work
 
 This public repository hosts the front-facing storefront (`site/`) and signed multi-platform release installers. Application source code, Fellowship specialist prompts, deterministic verification guards, and Notary ledger implementation reside in the private companion repository.
 
-Proprietary software. Copyright (c) 2026 Anthony Oxendine / XORAS Systems. All rights reserved.
+## Documentation & Policies
+
+- **[`LICENSE`](LICENSE)** — Software license terms (site and app proprietary; Bible texts keep their own terms).
+- **[`DATA_SOURCES.md`](DATA_SOURCES.md)** — Attribution and licensing for bundled Scripture texts, lexicons, and geographic datasets.
+- **[`PRIVACY.md`](PRIVACY.md)** — Local-first privacy guarantees.
+- **[`SECURITY.md`](SECURITY.md)** — Private vulnerability reporting process.
+- **[`CONTRIBUTING.md`](CONTRIBUTING.md)** — Contribution guidelines and terms.
+- **[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)** — Community standards.
+- **[`SUPPORT.md`](SUPPORT.md)** — Support contact and voluntary support notes.
+
+## Licensing
+
+The app and this website are proprietary; all rights reserved. See [`LICENSE`](LICENSE). The app is free to download and use. Bible translations and cross-references keep their own terms (public domain, CC0, and CC BY), credited in [`DATA_SOURCES.md`](DATA_SOURCES.md) and on the website.
+
+Copyright (c) 2026 Anthony J. Oxendine / XORAS Systems. All rights reserved.
