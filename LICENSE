@@ -1,0 +1,53 @@
+Bible Truth Told With Wonder — Software License
+
+Copyright (c) 2026 Anthony J. Oxendine, doing business as XORAS Systems.
+All rights reserved.
+
+1. Ownership. The application, its source code, design, brand, specialist
+   prompts, guard logic, and documentation (the "Software") are the exclusive
+   property of Anthony J. Oxendine / XORAS Systems and his heirs, successors,
+   and assigns. No ownership is transferred by download, installation, or use.
+
+2. Permitted use. You may install and use the released binaries (macOS,
+   Windows, Android, iOS, and the web application) free of charge for personal,
+   educational, and scholarly study, on devices you own or control, and you may
+   make backup copies for that purpose.
+
+3. Restrictions. Without prior written permission you may not: (a) copy,
+   modify, or distribute the Software or its source code, except as stated in
+   section 2; (b) sell, sublicense, rent, or host the Software for others;
+   (c) remove or alter copyright, attribution, or licence notices; (d) use the
+   Software's name or marks to imply endorsement.
+
+4. Third-party material. Bible texts, lexicons, commentaries, dictionaries,
+   cross-references, and geographic data bundled with the Software remain under
+   their own licences and are not covered by this licence. They are listed with
+   their sources and licence terms in DATA_SOURCES.md. Open-source
+   dependencies remain under their respective licences, which are available in
+   their packages.
+
+5. Contributions. Contributions are accepted only under the terms in
+   CONTRIBUTING.md. By submitting one you grant the owner a perpetual,
+   worldwide, royalty-free licence to use it in the Software.
+
+6. Support payments. Any voluntary support payment is a commercial payment to a
+   private publisher. It is not a charitable donation, is not tax-deductible,
+   and does not unlock features or confer additional rights.
+
+7. Disclaimer of warranty. The Software is provided "as is" and "as available",
+   without warranty of any kind, express or implied, including merchantability,
+   fitness for a particular purpose, and non-infringement. Answers produced by
+   language models may be incomplete or wrong; verify important claims against
+   the cited sources.
+
+8. Limitation of liability. To the maximum extent permitted by law, the owner
+   is not liable for any indirect, incidental, special, or consequential
+   damages. Total liability is limited to the amount you paid in the preceding
+   twelve months, or zero if you paid nothing.
+
+9. Termination. This licence ends automatically if you breach it. On
+   termination you must stop using the Software and delete your copies.
+
+10. Governing law. This licence is governed by the laws of the United States
+    and the State in which the owner resides, without regard to conflict-of-law
+    rules.
